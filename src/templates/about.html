@@ -1,0 +1,39 @@
+{% extends "info_base.html" %}
+{% block eyebrow %}Про нас{% endblock %}
+{% block heading %}Експерти меблів для сну{% endblock %}
+{% block intro %}Допоможемо підібрати кращі меблі для сну без переплат. Покажемо сильні та слабкі сторони кожного виробника — і пояснимо, чому схожі на вигляд меблі можуть мати кардинально різну вартість.{% endblock %}
+{% block body %}
+<div class="kpis">
+  <div class="kpi kpi--accent">{{ icon('factory', 'i--lg') }}<span class="kpi__val">70<small>+</small></span><span class="kpi__label">виробників меблів, з якими працюємо</span></div>
+  <div class="kpi">{{ icon('fabric', 'i--lg') }}<span class="kpi__val">1000<small>+</small></span><span class="kpi__label">зразків меблевих тканин та шкіри</span></div>
+  <div class="kpi">{{ icon('star', 'i--lg') }}<span class="kpi__val">{{ RSTATS.count }}</span><span class="kpi__label">відгуків покупців{% if RSTATS.avg %}, середня оцінка {{ RSTATS.avg }}/5{% endif %}</span></div>
+</div>
+<div class="card">
+  <h2>Десятки виробників ліжок і матраців: як обрати найкраще на свій бюджет?</h2>
+  <div class="prose">
+    <p>Культура нашої компанії зобов'язує <strong>чесно інформувати клієнтів</strong> про якість меблів, строки та умови поставки. Ми покажемо вам сильні та слабкі сторони кожного виробника, а головне — пояснимо, чому схожі на вигляд меблі можуть мати кардинально різну вартість.</p>
+    <p>Пропонуємо виключно <strong>товар фабричного виробництва</strong>, який має всі відповідні сертифікати, що підтверджують якість виробів.</p>
+    <p>Перевірте нашу компетентність — зателефонуйте нам, і ми вас переконаємо.</p>
+  </div>
+  <div class="cluster" style="margin-top:24px">
+    <button class="btn" type="button" data-modal="quiz">Підібрати меблі {{ icon('arrow', 'i--arrow') }}</button>
+    <a class="btn btn--ghost" href="{{ SITE.phones[0].href }}" data-track="phone">{{ icon('phone', 'i--sm') }}{{ SITE.phones[0].label }}</a>
+  </div>
+</div>
+<div class="showroom__gallery" style="min-height:420px">
+  {% for img in M.showroom[:5] %}
+  <figure><button type="button" data-lightbox="{{ u(img.srcset[-1][0]) }}" aria-label="Відкрити фото шоуруму {{ loop.index }}"><img src="{{ u(img.srcset[0][0] if not loop.first else img.srcset[1][0]) }}" alt="Шоурум SOLOHA — фото {{ loop.index }}" loading="lazy" width="{{ img.w }}" height="{{ img.h }}"></button></figure>
+  {% endfor %}
+</div>
+<div class="two-col">
+  <div class="card">
+    <h2>Ми працюємо</h2>
+    <p class="muted">Виробництво та доставка працюють, шоурум у Києві відкрито для відвідувачів.</p>
+    <a class="text-btn" href="{{ u('uk/kontakty/') }}" style="margin-top:18px">Як нас знайти {{ icon('arrow', 'i--sm') }}</a>
+  </div>
+  <div class="card">
+    <h2><span class="flag" style="display:inline-block;width:28px;height:19px;margin-right:10px;vertical-align:middle"></span>Підтримуємо ЗСУ</h2>
+    <p class="muted">Наша компанія підтримує ЗСУ в боротьбі з окупантом. Допомагаємо нашим військовим та громадянам доступними засобами.</p>
+  </div>
+</div>
+{% endblock %}

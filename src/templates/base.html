@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+{% if path == '404.html' %}<script>(function(){var h=location.hostname,r='/';if(/github\.io$/.test(h)){r='/'+location.pathname.split('/')[1]+'/';}document.write('<base href="'+r+'">');})();</script>{% endif %}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }}</title>
+{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+<meta name="theme-color" content="#282B2B">
+<meta property="og:type" content="{{ 'product' if page_type == 'product' else 'website' }}">
+<meta property="og:site_name" content="SOLOHA">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="{{ title }}">
+{% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
+{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+<meta property="og:image" content="{{ SITE.base_url }}{% block og_image %}{{ M.hero_main.src }}{% endblock %}">
+<link rel="icon" href="{{ u('img/favicon.svg') }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ u('img/apple-touch-icon.png') }}">
+<link rel="preload" href="{{ u('fonts/inter-cyrillic-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ u('fonts/cormorant-garamond-cyrillic-500-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ u('css/main.css') }}?v={{ year }}6">
+{% block head %}{% endblock %}
+<script>document.documentElement.className+=" js";window.SOLOHA={root:"{{ root }}",endpoint:"{{ u(SITE.lead_endpoint) }}",phone:"{{ SITE.phones[0].label }}",phoneHref:"{{ SITE.phones[0].href }}",viber:"{{ SITE.viber }}",telegram:"{{ SITE.telegram }}"};window.dataLayer=window.dataLayer||[];</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","name":"SOLOHA — меблі для сну","url":"{{ SITE.base_url }}","logo":"{{ SITE.base_url }}img/logo.svg","image":"{{ SITE.base_url }}{{ M.showroom[0].src }}","telephone":"+380995610132","email":"{{ SITE.email }}","address":{"@type":"PostalAddress","streetAddress":"Дніпровська набережна, 3А","addressLocality":"Київ","addressCountry":"UA"},"geo":{"@type":"GeoCoordinates","latitude":50.42637,"longitude":30.59329},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"19:00"}],"sameAs":[{% for s in SITE.socials %}"{{ s[2] }}"{{ "," if not loop.last }}{% endfor %}]{% if RSTATS.avg %},"aggregateRating":{"@type":"AggregateRating","ratingValue":"{{ RSTATS.avg }}","reviewCount":"{{ RSTATS.rated }}","bestRating":"5"}{% endif %}}</script>
+</head>
+<body class="page-{{ page_type or 'default' }}">
+{{ icons }}
+<a class="skip" href="#main">Перейти до змісту</a>
+
+<div class="topbar" role="region" aria-label="Оголошення та контакти">
+  <div class="container topbar__inner">
+    <div class="topbar__msg">
+      {{ icon('percent', 'i--sm') }}
+      <div class="topbar__rot" data-rotator>
+        {% for a in SITE.announcements %}<span class="{{ 'is-on' if loop.first }}">{{ a|safe }}</span>{% endfor %}
+      </div>
+    </div>
+    <div class="topbar__links">
+      <span class="topbar__hours"><i></i>Шоурум: {{ SITE.hours_short }}</span>
+      <a href="{{ u('uk/dostavka/') }}">Доставка</a>
+      <a href="{{ u('uk/oplata-i-kredit/') }}">Оплата і розстрочка</a>
+      <a href="{{ u('uk/kontakty/') }}">Контакти</a>
+    </div>
+  </div>
+</div>
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <button class="icon-btn burger" type="button" aria-label="Відкрити меню" aria-controls="mnav" aria-expanded="false" data-open="mnav">{{ icon('menu') }}</button>
+    <a class="logo" href="{{ u() }}" aria-label="SOLOHA — меблі для сну, на головну">
+      <img src="{{ u('img/logo.svg') }}" alt="SOLOHA — меблі для сну" width="140" height="44">
+    </a>
+    <nav class="nav" aria-label="Головне меню">
+      <div class="nav__item">
+        <button class="nav__link nav__link--catalog" type="button" aria-expanded="false" aria-controls="mega" data-mega>{{ icon('grid', 'i--sm') }}Каталог</button>
+      </div>
+      <a class="nav__link" href="{{ u('uk/krovati/') }}">Ліжка</a>
+      <a class="nav__link" href="{{ u('uk/matrasy/') }}">Матраци</a>
+      <a class="nav__link nav__item--hide-lg" href="{{ u('uk/myagkaya-mebel/') }}">М'які меблі</a>
+      <a class="nav__link nav__item--hide-xl" href="{{ u('uk/tkani/') }}">Тканини</a>
+      <a class="nav__link nav__link--sale" href="{{ u('uk/rasprodazha/') }}">Розпродаж</a>
+      <div class="nav__item" style="position:relative">
+        <button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-buyers" data-dropdown>Покупцям <svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="dropdown" id="dd-buyers">
+          <a href="{{ u('uk/dostavka/') }}">{{ icon('truck') }}Доставка та збирання</a>
+          <a href="{{ u('uk/oplata-i-kredit/') }}">{{ icon('split') }}Оплата і розстрочка</a>
+          <a href="{{ u('uk/akcii-i-podarki/') }}">{{ icon('gift') }}Акції та знижки</a>
+          <a href="{{ u('uk/garantiya/') }}">{{ icon('shield') }}Гарантія</a>
+          <a href="{{ u('uk/obmen-i-vozvrat/') }}">{{ icon('return') }}Обмін та повернення</a>
+          <a href="{{ u('uk/vybor-tkani-dlya-mebeli/') }}">{{ icon('fabric') }}Як обрати тканину</a>
+          <a href="{{ u('uk/otzivi/') }}">{{ icon('star') }}Відгуки</a>
+          <a href="{{ u('uk/eksperty-mebeli/') }}">{{ icon('heart') }}Про нас</a>
+          <a href="{{ u('uk/kontakty/') }}">{{ icon('pin') }}Шоурум і контакти</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header__actions">
+      <div class="header__phone">
+        <a href="{{ SITE.phones[0].href }}" data-track="phone">{{ SITE.phones[0].label }}</a>
+        <span>{{ SITE.hours_short }}</span>
+      </div>
+      <button class="icon-btn" type="button" aria-label="Пошук по каталогу" data-open-search>{{ icon('search') }}</button>
+      <button class="icon-btn" type="button" aria-label="Кошик" data-open="cart">{{ icon('bag') }}<span class="badge-count" data-cart-count hidden>0</span></button>
+      <button class="btn btn--sm header__cta" type="button" data-modal="callback" aria-label="Передзвоніть мені">{{ icon('phone', 'i--sm') }}<span class="header__cta-t">Передзвоніть мені</span></button>
+    </div>
+  </div>
+  <div class="mega" id="mega" data-mega-panel>
+    <div class="mega__inner container" style="padding:0">
+      <div class="mega__cats" role="tablist" aria-label="Категорії">
+        {% for c in CATS %}
+        <button class="mega__cat{{ ' is-active' if loop.first }}" type="button" data-mega-tab="mp-{{ c.slug }}">{{ c.name }}{{ icon('chev-r', 'i--sm') }}</button>
+        {% endfor %}
+        <a class="mega__cat" href="{{ u('uk/rasprodazha/') }}" style="color:var(--terra-700)">Розпродаж{{ icon('chev-r', 'i--sm') }}</a>
+      </div>
+      {% for c in CATS %}
+      <div class="mega__panel{{ ' is-active' if loop.first }}" id="mp-{{ c.slug }}">
+        <h3><a href="{{ u(c.url) }}">{{ c.name }}</a><small>понад {{ c.total|num }} {{ c.total|plural('позиція','позиції','позицій') }}</small></h3>
+        <div class="mega__links">
+          {% for s in c.subs %}<a href="{{ u(s.url) }}">{{ s.name }}</a>{% endfor %}
+          <a href="{{ u(c.url) }}" style="color:var(--terra-700);font-weight:600">Усі {{ c.name|lower }} →</a>
+        </div>
+      </div>
+      {% endfor %}
+      <div class="mega__aside">
+        <a class="mega__promo" href="{{ u('uk/akcii-i-podarki/') }}">
+          <img src="{{ u(M.tiles.krovati.srcset[0][0]) }}" alt="" loading="lazy" width="640" height="549">
+          <span>−5% на комплект «ліжко + матрац»</span>
+        </a>
+        <p class="small muted">Не знайшли потрібне? На сайті — лише частина асортименту.</p>
+        <button class="btn btn--dark" type="button" data-modal="quiz">Підібрати з менеджером</button>
+      </div>
+    </div>
+  </div>
+  <div class="mega-backdrop" data-mega-backdrop></div>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="logo" href="{{ u() }}" aria-label="SOLOHA, на головну"><img src="{{ u('img/logo-w.svg') }}" alt="SOLOHA — меблі для сну" width="146" height="46" loading="lazy"></a>
+        <p>Меблі для сну та меблеві тканини від 70+ виробників. Чесно розповідаємо про якість, строки й умови поставки — і допомагаємо обрати без переплат.</p>
+        <div class="footer__socials">
+          {% for s in SITE.socials %}<a href="{{ s[2] }}" target="_blank" rel="noopener" aria-label="{{ s[1] }}">{{ icon(s[0]) }}</a>{% endfor %}
+        </div>
+      </div>
+      <div>
+        <h2>Каталог</h2>
+        <ul>
+          {% for c in CATS %}<li><a href="{{ u(c.url) }}">{{ c.name }}</a></li>{% endfor %}
+          <li><a href="{{ u('uk/rasprodazha/') }}">Розпродаж</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Покупцям</h2>
+        <ul>
+          <li><a href="{{ u('uk/dostavka/') }}">Доставка</a></li>
+          <li><a href="{{ u('uk/oplata-i-kredit/') }}">Оплата та кредит</a></li>
+          <li><a href="{{ u('uk/oplata-onlajn/') }}">Оплата онлайн</a></li>
+          <li><a href="{{ u('uk/akcii-i-podarki/') }}">Акції та подарунки</a></li>
+          <li><a href="{{ u('uk/garantiya/') }}">Гарантія</a></li>
+          <li><a href="{{ u('uk/obmen-i-vozvrat/') }}">Обмін та повернення</a></li>
+          <li><a href="{{ u('uk/vybor-tkani-dlya-mebeli/') }}">Вибір тканини для меблів</a></li>
+          <li><a href="{{ u('uk/otzivi/') }}">Відгуки про нас</a></li>
+          <li><a href="{{ u('uk/brands/') }}">Виробники</a></li>
+          <li><a href="{{ u('uk/eksperty-mebeli/') }}">Про нас</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Шоурум у Києві</h2>
+        <ul>
+          {% for ph in SITE.phones %}<li><a class="footer__phone" href="{{ ph.href }}" data-track="phone">{{ ph.label }}</a></li>{% endfor %}
+          <li><a href="{{ SITE.viber }}" data-track="viber">Viber</a> · <a href="{{ SITE.telegram }}" target="_blank" rel="noopener" data-track="telegram">Telegram</a></li>
+          <li><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a></li>
+          <li style="margin-top:8px"><a href="{{ u('uk/kontakty/') }}">{{ SITE.address }}<br>({{ SITE.address_note }})</a></li>
+          <li>{% for h in SITE.hours %}{{ h[0] }}: {{ h[1] }}{{ '<br>'|safe if not loop.last }}{% endfor %}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {{ year }} SOLOHA · <a href="{{ u('uk/dogovor-publichnoj-oferty/') }}">Договір публічної оферти</a></span>
+      <span class="footer__ua"><i class="flag" aria-hidden="true"></i>Підтримуємо ЗСУ</span>
+      <div class="payments" aria-label="Способи оплати">
+        {% for n in ['visa','mastercard','google-pay','pryvat24','liqpay'] %}<span><img src="{{ u('img/ic-' ~ n ~ '.svg') }}" alt="{{ n }}" height="18" width="40" loading="lazy"></span>{% endfor %}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Швидкі дії">
+  <a href="{{ u('uk/krovati/') }}" data-open="mnav" data-prevent>{{ icon('grid') }}Каталог</a>
+  <a href="{{ SITE.phones[0].href }}" data-track="phone">{{ icon('phone') }}Дзвінок</a>
+  <a href="{{ SITE.viber }}" data-track="viber">{{ icon('viber') }}Viber</a>
+  <button type="button" class="mbar__main" data-modal="quiz">{{ icon('chat') }}Підбір</button>
+</nav>
+
+{# ------- mobile nav drawer ------- #}
+<div class="drawer" id="mnav" aria-hidden="true">
+  <div class="drawer__overlay" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Меню">
+    <div class="drawer__head">
+      <a class="logo" href="{{ u() }}"><img src="{{ u('img/logo.svg') }}" alt="SOLOHA" width="114" height="36" style="height:36px"></a>
+      <button class="icon-btn" type="button" data-close aria-label="Закрити меню">{{ icon('close') }}</button>
+    </div>
+    <div class="drawer__body">
+      {% for c in CATS %}
+      <div class="mnav__group">
+        <button class="mnav__toggle" type="button" aria-expanded="false" data-acc>{{ c.name }}<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="mnav__sub" hidden>
+          <a class="all" href="{{ u(c.url) }}">Усі {{ c.name|lower }}</a>
+          {% for s in c.subs %}<a href="{{ u(s.url) }}">{{ s.name }}</a>{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+      <a class="mnav__link" href="{{ u('uk/rasprodazha/') }}" style="color:var(--terra-700)">Розпродаж {{ icon('arrow', 'i--sm') }}</a>
+      <a class="mnav__link" href="{{ u('uk/kontakty/') }}">Шоурум і контакти {{ icon('arrow', 'i--sm') }}</a>
+      <div class="mnav__small">
+        <a href="{{ u('uk/dostavka/') }}">Доставка</a>
+        <a href="{{ u('uk/oplata-i-kredit/') }}">Оплата і розстрочка</a>
+        <a href="{{ u('uk/akcii-i-podarki/') }}">Акції</a>
+        <a href="{{ u('uk/garantiya/') }}">Гарантія</a>
+        <a href="{{ u('uk/obmen-i-vozvrat/') }}">Обмін і повернення</a>
+        <a href="{{ u('uk/vybor-tkani-dlya-mebeli/') }}">Вибір тканини</a>
+        <a href="{{ u('uk/otzivi/') }}">Відгуки</a>
+        <a href="{{ u('uk/eksperty-mebeli/') }}">Про нас</a>
+      </div>
+      <div class="mnav__contact">
+        {% for ph in SITE.phones %}<a class="btn btn--ghost btn--block" href="{{ ph.href }}" data-track="phone">{{ icon('phone', 'i--sm') }}{{ ph.label }}</a>{% endfor %}
+        <div class="form-row">
+          <a class="btn btn--viber" href="{{ SITE.viber }}" data-track="viber">{{ icon('viber', 'i--sm') }}Viber</a>
+          <a class="btn btn--tg" href="{{ SITE.telegram }}" target="_blank" rel="noopener" data-track="telegram">{{ icon('telegram', 'i--sm') }}Telegram</a>
+        </div>
+        <p class="small muted" style="margin-top:6px">{{ SITE.address }} ({{ SITE.address_note }})<br>{{ SITE.hours_short }}</p>
+      </div>
+    </div>
+    <div class="drawer__foot"><button class="btn btn--block" type="button" data-modal="callback">Передзвоніть мені</button></div>
+  </div>
+</div>
+
+{# ------- cart drawer ------- #}
+<div class="drawer drawer--right" id="cart" aria-hidden="true">
+  <div class="drawer__overlay" data-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="drawer__head">
+      <h2 class="drawer__title" id="cart-title">Кошик</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрити кошик">{{ icon('close') }}</button>
+    </div>
+    <div class="drawer__body" data-cart-body></div>
+    <div class="drawer__foot" data-cart-foot hidden>
+      <div class="cart-total"><span>Разом</span><b data-cart-total>0 грн</b></div>
+      <button class="btn btn--lg btn--block" type="button" data-modal="checkout">Оформити замовлення {{ icon('arrow', 'i--arrow') }}</button>
+      <p class="form-note" style="text-align:center;margin-top:10px">Менеджер зв'яжеться з вами, уточнить наявність, опції та доставку</p>
+    </div>
+  </div>
+</div>
+
+{# ------- search ------- #}
+<div class="search" id="search" aria-hidden="true">
+  <div class="search__overlay" data-close></div>
+  <div class="search__panel" role="dialog" aria-modal="true" aria-label="Пошук">
+    <div class="container">
+      <div class="search__bar">
+        {{ icon('search', 'i--lg') }}
+        <label class="sr-only" for="search-input">Пошук по каталогу</label>
+        <input class="search__input" id="search-input" type="search" placeholder="Що шукаєте? Наприклад, «ліжко 160» або «велюр»" autocomplete="off" data-search-input>
+        <button class="icon-btn" type="button" data-close aria-label="Закрити пошук">{{ icon('close') }}</button>
+      </div>
+    </div>
+    <div class="search__results container" data-search-results>
+      <p class="search__hint">Популярне:</p>
+      <div class="search__popular">
+        {% for q in ['ліжко 160', 'з підйомним механізмом', 'матрац 160', 'топпер', 'велюр', 'диван', 'безкаркасні', 'подушка'] %}<button class="chip" type="button" data-search-q="{{ q }}">{{ q }}</button>{% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% include "_modals.html" %}
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+<script src="{{ u('js/main.js') }}?v={{ year }}6" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

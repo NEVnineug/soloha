@@ -1,0 +1,83 @@
+{% extends "info_base.html" %}
+{% block heading %}Доставка, занос і збирання{% endblock %}
+{% block intro %}Власна служба доставки по Києву та області, по Україні — перевізниками. Нижче — усі тарифи, щоб ви заздалегідь знали підсумкову вартість.{% endblock %}
+{% block body %}
+<div class="kpis">
+  <div class="kpi kpi--accent">{{ icon('truck', 'i--lg') }}<span class="kpi__val">1200 <small>грн</small></span><span class="kpi__label">Доставка по Києву нашою службою</span></div>
+  <div class="kpi">{{ icon('pin', 'i--lg') }}<span class="kpi__val">+50 <small>грн/км</small></span><span class="kpi__label">По Київській області: 1200 грн + 50 грн за кожен км</span></div>
+  <div class="kpi">{{ icon('store', 'i--lg') }}<span class="kpi__val">0 <small>грн</small></span><span class="kpi__label">Безкаркасні меблі та вакуумовані матраци — до відділення Нової Пошти</span></div>
+</div>
+
+<div class="callout">{{ icon('alert') }}<div><strong>Важливо.</strong> Доставки по Києву здійснюємо в попередньо погоджений час. У разі відсутності електроенергії (за графіком або позапланово) час і дата доставки не переносяться — меблі можна занести самостійно або сплатити ручний занос.</div></div>
+
+<div class="two-col">
+  <div class="card">
+    <h2>Дивани, крісла, ліжка, столи та стільці</h2>
+    <ul class="list-check">
+      <li>По Києву — службою доставки SOLOHA за тарифом 1200 грн</li>
+      <li>По Київській області — 1200 грн + 50 грн за 1 км</li>
+      <li>По Україні — Нова Пошта, Delivery або догруз</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Безкаркасні меблі та матраци в рулоні</h2>
+    <ul class="list-check">
+      <li>Безкоштовна доставка по Україні на відділення Нової Пошти</li>
+      <li>Адресну доставку від відділення за потреби можна замовити самостійно в Новій Пошті</li>
+      <li>Топпери відправляються Новою Поштою за тарифами перевізника, за рахунок отримувача</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Доставка по Україні</h2>
+  <div class="prose">
+    <p>Відправляємо перевізниками <strong>Нова Пошта</strong>, <strong>Delivery</strong>, а також <strong>догрузом</strong> — попутною машиною на вашу адресу: диспетчер шукає авто, яке їде у ваше місто. Вартість догрузу розраховується індивідуально залежно від об'єму товару та місця доставки. Також можлива відправка перевізником Meest Express.</p>
+    <p>Меблева тканина та шкіра доставляються Новою Поштою за рахунок отримувача.</p>
+  </div>
+  <h3 class="h4" style="margin-top:24px">Умови розрахунку при доставці по Україні</h3>
+  <ol class="list-num" style="margin-top:14px">
+    <li>Передоплата при замовленні.</li>
+    <li>Повна оплата за товар — у день відвантаження зі складу в Києві.</li>
+  </ol>
+</div>
+
+<div id="asrvc">
+  <h2 class="h3" style="margin-bottom:8px">Тарифи на занос і збирання, грн</h2>
+  <p class="muted" style="margin-bottom:18px">«Х» — послуга не надається. При замовленні дивана з підлокітниками вартість заносу = занос дивана + занос підлокітників.</p>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Товар</th><th class="num">Ліфт або 1–2 поверх</th><th class="num">Кожен поверх вище 2-го</th><th class="num">Збирання</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="4">Матраци</td></tr>
+        <tr><td>Матрац до 90 см</td><td class="num">200</td><td class="num">100</td><td class="num">Х</td></tr>
+        <tr><td>Матрац від 100 до 120 см</td><td class="num">200</td><td class="num">100</td><td class="num">Х</td></tr>
+        <tr><td>Матрац від 140 до 180 см</td><td class="num">300</td><td class="num">150</td><td class="num">Х</td></tr>
+        <tr><td>Матрац від 200 см</td><td class="num">400</td><td class="num">200</td><td class="num">Х</td></tr>
+        <tr class="group"><td colspan="4">Дивани з механізмом «Акордеон»</td></tr>
+        <tr><td>Крісло до 1 м</td><td class="num">300</td><td class="num">150</td><td class="num">Х</td></tr>
+        <tr><td>Диван від 1,2 до 1,4 м</td><td class="num">400</td><td class="num">200</td><td class="num">Х</td></tr>
+        <tr><td>Диван від 1,6 до 2,0 м</td><td class="num">500</td><td class="num">300</td><td class="num">Х</td></tr>
+        <tr><td>Підлокітники</td><td class="num">100</td><td class="num">100</td><td class="num">200</td></tr>
+        <tr class="group"><td colspan="4">Інші типи диванів</td></tr>
+        <tr><td>Диван «Єврокнижка»</td><td class="num">500</td><td class="num">300</td><td class="num">500</td></tr>
+        <tr><td>Кутовий диван</td><td class="num">600</td><td class="num">300</td><td class="num">500</td></tr>
+        <tr><td>Диван «Фрост» (Новелті)</td><td class="num">600</td><td class="num">300</td><td class="num">500</td></tr>
+        <tr class="group"><td colspan="4">Аксесуари</td></tr>
+        <tr><td>Пуф, тумба (зібрана), сундук</td><td class="num">200</td><td class="num">100</td><td class="num">Х</td></tr>
+        <tr class="group"><td colspan="4">Ліжка</td></tr>
+        <tr><td>Ліжко до 120 см без механізму</td><td class="num">300</td><td class="num">200</td><td class="num">500</td></tr>
+        <tr><td>Ліжко від 140 до 180 см без механізму</td><td class="num">400</td><td class="num">200</td><td class="num">500</td></tr>
+        <tr><td>Ліжко від 200 см без механізму</td><td class="num">600</td><td class="num">300</td><td class="num">індивідуально</td></tr>
+        <tr><td>Ліжко до 120 см з механізмом</td><td class="num">300</td><td class="num">200</td><td class="num">800</td></tr>
+        <tr><td>Ліжко від 140 до 180 см з механізмом</td><td class="num">400</td><td class="num">200</td><td class="num">1000</td></tr>
+        <tr><td>Ліжко від 200 см з механізмом</td><td class="num">600</td><td class="num">300</td><td class="num">індивідуально</td></tr>
+        <tr><td>Двоярусне ліжко</td><td class="num">400</td><td class="num">200</td><td class="num">1000 — дерево<br>500 — метал</td></tr>
+        <tr><td>Підліжковий ящик</td><td class="num">100</td><td class="num">50</td><td class="num">200</td></tr>
+        <tr class="group"><td colspan="4">Корпусні меблі</td></tr>
+        <tr><td>Корпусні меблі</td><td class="num">4% від вартості</td><td class="num">1,5% від вартості</td><td class="num">10% від вартості</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

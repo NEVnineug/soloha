@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pcard, crumbs_nav with context %}
+{% block content %}
+{% set cur = sub or cat %}
+<section class="page-head">
+  <div class="container">
+    {{ crumbs_nav(crumbs, u) }}
+    <div class="page-head__row">
+      <div>
+        <h1 class="h1">{{ cur.name }}</h1>
+        <p class="lead">{% if sub %}{{ cat.intro }}{% else %}{{ cat.intro }}{% endif %}</p>
+      </div>
+      <button class="btn btn--ghost" type="button" data-modal="quiz">{{ icon('chat', 'i--sm') }}Допомогти з вибором</button>
+    </div>
+    {% if cat.subs %}
+    <nav class="subnav" aria-label="Підкатегорії">
+      <a class="chip" href="{{ u(cat.url) }}"{% if not sub %} aria-current="page"{% endif %}>Усі {{ cat.name|lower }}</a>
+      {% for s in cat.subs %}<a class="chip" href="{{ u(s.url) }}"{% if sub and s.slug == sub.slug %} aria-current="page"{% endif %}>{{ s.name }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+  </div>
+</section>
+
+<div class="container catalog" data-catalog>
+  <aside class="filters" id="filters" aria-label="Фільтри">
+    <div class="filters__head">
+      <b>Фільтри</b>
+      <button class="icon-btn" type="button" data-filters-close aria-label="Закрити фільтри">{{ icon('close') }}</button>
+    </div>
+    <div class="fgroup">
+      <p class="fgroup__title">Наявність</p>
+      <div class="fgroup__list">
+        {% if facets.showroom %}<label class="fopt"><input type="checkbox" data-filter="showroom" value="1"> Є в шоурумі <small>{{ facets.showroom }}</small></label>{% endif %}
+        {% if facets.instock %}<label class="fopt"><input type="checkbox" data-filter="stock" value="in"> Є в наявності <small>{{ facets.instock }}</small></label>{% endif %}
+        {% if facets.sale %}<label class="fopt"><input type="checkbox" data-filter="sale" value="1"> Зі знижкою <small>{{ facets.sale }}</small></label>{% endif %}
+      </div>
+    </div>
+    <div class="fgroup">
+      <p class="fgroup__title">Ціна, грн</p>
+      <div class="price-range">
+        <label class="sr-only" for="pmin">Ціна від</label><input class="input" id="pmin" type="number" inputmode="numeric" placeholder="від {{ facets.pmin|num }}" data-filter-min min="0">
+        <label class="sr-only" for="pmax">Ціна до</label><input class="input" id="pmax" type="number" inputmode="numeric" placeholder="до {{ facets.pmax|num }}" data-filter-max min="0">
+      </div>
+    </div>
+    {% for f in facets.groups %}
+    <div class="fgroup">
+      <p class="fgroup__title">{{ f.title }}</p>
+      <div class="fgroup__list">
+        {% for v, n in f['values'] %}<label class="fopt"><input type="checkbox" data-filter="{{ f.key }}" value="{{ v }}"> {{ v }} <small>{{ n }}</small></label>{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    <div class="filters__foot">
+      <button class="btn btn--ghost" type="button" data-filters-reset>Скинути</button>
+      <button class="btn btn--dark" type="button" data-filters-close>Показати <span data-count-btn></span></button>
+    </div>
+  </aside>
+
+  <div>
+    <div class="toolbar">
+      <div class="cluster">
+        <button class="btn btn--ghost btn--sm filter-btn" type="button" data-filters-open aria-controls="filters">{{ icon('filter', 'i--sm') }}Фільтри <span class="badge-count" style="position:static" data-filter-count hidden></span></button>
+        <p class="toolbar__count" aria-live="polite">Показано <b data-count>{{ items|length }}</b> {{ items|length|plural('товар','товари','товарів') }}</p>
+      </div>
+      <div class="toolbar__right">
+        <label class="sr-only" for="sort">Сортування</label>
+        <select class="select" id="sort" data-sort>
+          <option value="default">Рекомендовані</option>
+          <option value="price-asc">Спочатку дешевші</option>
+          <option value="price-desc">Спочатку дорожчі</option>
+          <option value="discount">Найбільша знижка</option>
+        </select>
+      </div>
+    </div>
+    <h2 class="sr-only">Товари: {{ cur.name }}</h2>
+    <div class="pgrid" data-grid>
+      {% for p in items %}
+      {{ pcard(p, u, lazy=loop.index > 6) }}
+      {% if loop.index == 5 %}
+      <aside class="more-card" data-keep>
+        <div>
+          <span class="eyebrow" style="color:var(--terra)">Персональний підбір</span>
+          <h3 style="margin-top:14px">Не впевнені, що обрати?</h3>
+          <p style="margin-top:10px">Порівняємо моделі різних фабрик і підберемо варіант під ваш розмір та бюджет.</p>
+          <ul class="more-card__list">
+            <li>{{ icon('check', 'i--sm') }}Добірка з фото й цінами у Viber чи Telegram</li>
+            <li>{{ icon('check', 'i--sm') }}Моделі з каталогів фабрик, яких немає на сайті</li>
+            <li>{{ icon('check', 'i--sm') }}Оплата частинами на 5 платежів</li>
+          </ul>
+        </div>
+        <button class="btn btn--light btn--block" type="button" data-modal="quiz">Підібрати {{ icon('arrow', 'i--arrow') }}</button>
+      </aside>
+      {% endif %}
+      {% endfor %}
+      <div class="empty" data-empty hidden>
+        <p class="h4">За цими фільтрами нічого не знайшли на сайті</p>
+        <p class="muted" style="margin-top:8px">Але це лише частина асортименту — менеджер підбере модель із каталогу фабрик.</p>
+        <div class="cluster" style="justify-content:center;margin-top:18px"><button class="btn btn--ghost" type="button" data-filters-reset>Скинути фільтри</button><button class="btn" type="button" data-modal="quiz">Підібрати з менеджером</button></div>
+      </div>
+    </div>
+
+    {% if cat.total and cat.total > items|length %}
+    <div class="cat-more">
+      <div>
+        <h2>На сайті — добірка з {{ items|length }} моделей.<br>У каталогах фабрик — понад {{ (sub.approx if sub and sub.approx > items|length else cat.total)|num }}.</h2>
+        <p class="muted" style="margin-top:10px">Підберемо потрібний розмір, тканину й колір серед усього асортименту виробників і порахуємо вартість.</p>
+      </div>
+      <div class="cluster" style="--gap:10px">
+        <button class="btn btn--lg" type="button" data-modal="lead" data-lead-topic="Підбір: {{ cur.name }}" data-lead-title="Підберемо {{ cur.name|lower }} з повного асортименту" data-lead-sub="Опишіть розмір, стиль і бюджет — надішлемо варіанти з фото та цінами.">Отримати добірку</button>
+        <a class="btn btn--lg btn--viber" href="{{ SITE.viber }}" data-track="viber">{{ icon('viber', 'i--sm') }}Viber</a>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if seo_blocks %}
+    <section class="seo-text" aria-label="Корисна інформація">
+      <div class="prose" data-collapse>
+        {% for kind, t in seo_blocks %}
+          {% if kind == 'h' %}<h2>{{ t }}</h2>{% elif kind == 'li' %}<ul><li>{{ t }}</li></ul>{% else %}<p>{{ t }}</p>{% endif %}
+        {% endfor %}
+      </div>
+      <button class="text-btn" type="button" data-collapse-toggle style="margin-top:16px">Читати повністю {{ icon('chev', 'i--sm') }}</button>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

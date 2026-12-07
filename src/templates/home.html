@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pcard, review_card, lead_inline, stars with context %}
+{% block head %}
+<link rel="preload" as="image" href="{{ u(M.hero_main.srcset[-1][0]) }}" imagesrcset="{% for r, w in M.hero_main.srcset %}{{ u(r) }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" imagesizes="(max-width: 760px) 100vw, 30vw">
+{% endblock %}
+{% block content %}
+
+{# ================= HERO ================= #}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <span class="eyebrow">Шоурум меблів для сну · Київ</span>
+      <h1 class="display" id="hero-title">Меблі для сну —<br><em>без переплат</em></h1>
+      <p class="lead hero__lead">Ліжка, матраци, м'які меблі та меблеві тканини від 70+ фабрик. Чесно покажемо сильні й слабкі сторони кожного виробника і пояснимо, чому схожі на вигляд меблі коштують по-різному.</p>
+      <div class="hero__ctas">
+        <button class="btn btn--lg" type="button" data-modal="quiz">Підібрати меблі під бюджет {{ icon('arrow', 'i--arrow') }}</button>
+        <a class="btn btn--lg btn--ghost" href="#catalog">Перейти до каталогу</a>
+      </div>
+      <dl class="hero__proof">
+        <div><dt class="proof__num">70<small>+</small></dt><dd class="proof__label">виробників меблів<br>і тканин</dd></div>
+        <div><dt class="proof__num">{{ RSTATS.count }}</dt><dd class="proof__label">відгуків покупців{% if RSTATS.avg %}<br>середня оцінка {{ RSTATS.avg }}/5{% endif %}</dd></div>
+        <div><dt class="proof__num">5<small>×</small></dt><dd class="proof__label">платежів<br>без переплат</dd></div>
+      </dl>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__stamp" aria-hidden="true"><span><b>−5%</b>ліжко + матрац</span></div>
+      <figure class="hero__img hero__img--main">
+        <img src="{{ u(M.hero_main.srcset[-1][0]) }}" srcset="{% for r, w in M.hero_main.srcset %}{{ u(r) }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="(max-width: 760px) 100vw, 30vw" alt="Жінка солодко спить у ліжку з постільною білизною" width="{{ M.hero_main.w }}" height="{{ M.hero_main.h }}" fetchpriority="high">
+      </figure>
+      <figure class="hero__img hero__img--a">
+        <img src="{{ u(M.hero_a.srcset[0][0]) }}" srcset="{% for r, w in M.hero_a.srcset %}{{ u(r) }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="(max-width: 760px) 50vw, 20vw" alt="Ліжка з м'яким узголів'ям у шоурумі SOLOHA" width="{{ M.hero_a.w }}" height="{{ M.hero_a.h }}">
+      </figure>
+      <figure class="hero__img hero__img--b">
+        <img src="{{ u(M.hero_b.srcset[0][0]) }}" srcset="{% for r, w in M.hero_b.srcset %}{{ u(r) }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="(max-width: 760px) 50vw, 20vw" alt="Дивани та крісла в шоурумі SOLOHA" width="{{ M.hero_b.w }}" height="{{ M.hero_b.h }}">
+      </figure>
+      <a class="hero__card" href="{{ u('uk/kontakty/') }}">
+        <span class="hero__card-ic">{{ icon('store') }}</span>
+        <span><b>Шоурум відкрито</b><span>{{ SITE.address }} · {{ SITE.address_note }}<br>{{ SITE.hours_short }}</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="trust" aria-label="Наші переваги">
+  <div class="container">
+    <ul class="trust__list" role="list">
+      <li class="trust__item">{{ icon('shield') }}<div><b>Гарантія від 18 місяців</b><span>на всі меблі фабричного виробництва</span></div></li>
+      <li class="trust__item">{{ icon('split') }}<div><b>Оплата частинами</b><span>5 платежів: Приват, Моно, ПУМБ, А-Банк</span></div></li>
+      <li class="trust__item">{{ icon('truck') }}<div><b>Власна служба доставки</b><span>занос і збирання меблів</span></div></li>
+      <li class="trust__item">{{ icon('parking') }}<div><b>Шоурум у Києві</b><span>Дніпровська наб., 3А · є паркінг</span></div></li>
+    </ul>
+  </div>
+</section>
+
+{# ================= CATEGORIES ================= #}
+<section class="section" id="catalog" aria-labelledby="cat-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">Каталог</span>
+        <h2 class="h2" id="cat-title">Усе для спальні та вітальні — в одному місці</h2>
+      </div>
+      <a class="text-btn" href="{{ u('uk/rasprodazha/') }}">Товари зі знижкою {{ icon('arrow', 'i--sm') }}</a>
+    </div>
+    <div class="bento">
+      {% set order = ['krovati','matrasy','myagkaya-mebel','tkani','stoly-i-stulya','aksessuary'] %}
+      {% for slug in order %}{% set c = (CATS|selectattr('slug','equalto',slug)|first) %}{% set t = M.tiles[slug] %}
+      <a class="ctile ctile--{{ loop.index }} reveal" data-d="{{ loop.index0 % 3 }}" href="{{ u(c.url) }}">
+        <img src="{{ u(t.srcset[-1][0]) }}" srcset="{% for r, w in t.srcset %}{{ u(r) }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="{{ '(max-width:1024px) 100vw, 58vw' if loop.first else '(max-width:760px) 100vw, 33vw' }}" alt="{{ c.name }} — SOLOHA" loading="lazy" width="{{ t.w }}" height="{{ t.h }}">
+        <div class="ctile__body">
+          <div>
+            <h3 class="ctile__title">{{ c.name }}</h3>
+            <p class="ctile__meta">{{ c.short }} · понад {{ c.total|num }} {{ c.total|plural('позиція','позиції','позицій') }}</p>
+            {% if loop.first %}<div class="ctile__subs">{% for s in c.subs[:6] %}<span>{{ s.name }}</span>{% endfor %}</div>{% endif %}
+          </div>
+          <span class="ctile__arrow" aria-hidden="true">{{ icon('arrow') }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ================= DEALS ================= #}
+<section class="section section--sand" aria-labelledby="deals-title" data-tabs>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">Вигідно зараз</span>
+        <h2 class="h2" id="deals-title">Знижки та нові надходження</h2>
+        <div class="tabs" role="tablist" aria-label="Добірки товарів" style="margin-top:20px">
+          <button class="tab" role="tab" type="button" aria-selected="true" aria-controls="rail-sale" id="tab-sale">Зі знижкою</button>
+          <button class="tab" role="tab" type="button" aria-selected="false" aria-controls="rail-new" id="tab-new" tabindex="-1">Нові надходження</button>
+          {% if showroom_picks %}<button class="tab" role="tab" type="button" aria-selected="false" aria-controls="rail-show" id="tab-show" tabindex="-1">Є в шоурумі</button>{% endif %}
+        </div>
+      </div>
+      <div class="rail-nav" aria-label="Прокрутка добірки">
+        <button type="button" data-rail-prev aria-label="Попередні товари">{{ icon('arrow-l') }}</button>
+        <button type="button" data-rail-next aria-label="Наступні товари">{{ icon('arrow') }}</button>
+      </div>
+    </div>
+    <div class="rail" id="rail-sale" role="tabpanel" aria-labelledby="tab-sale" data-rail>{% for p in home_sale %}{{ pcard(p, u) }}{% endfor %}</div>
+    <div class="rail" id="rail-new" role="tabpanel" aria-labelledby="tab-new" data-rail hidden>{% for p in home_new %}{{ pcard(p, u) }}{% endfor %}</div>
+    {% if showroom_picks %}<div class="rail" id="rail-show" role="tabpanel" aria-labelledby="tab-show" data-rail hidden>{% for p in showroom_picks %}{{ pcard(p, u) }}{% endfor %}</div>{% endif %}
+  </div>
+</section>
+
+{# ================= WHY US ================= #}
+<section class="section" aria-labelledby="why-title">
+  <div class="container reasons">
+    <div class="reasons__media reveal">
+      <div class="reasons__img">
+        <img src="{{ u(M.reasons.srcset[-1][0]) }}" srcset="{% for r, w in M.reasons.srcset %}{{ u(r) }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="(max-width:1024px) 100vw, 40vw" alt="Дивани в шоурумі SOLOHA" loading="lazy" width="{{ M.reasons.w }}" height="{{ M.reasons.h }}">
+      </div>
+      <blockquote class="reasons__quote">
+        <p>Культура нашої компанії зобов'язує чесно інформувати клієнтів про якість меблів, строки та умови поставки.</p>
+        <cite>— команда SOLOHA</cite>
+      </blockquote>
+    </div>
+    <div>
+      <span class="eyebrow">Чому обирають нас</span>
+      <h2 class="h2" id="why-title" style="margin-top:16px">Експерти меблів для сну, а не просто магазин</h2>
+      <p class="lead" style="margin-top:18px">Пропонуємо лише товар фабричного виробництва з усіма сертифікатами якості — і допомагаємо розібратися в десятках виробників.</p>
+      <div class="reason-list" style="margin-top:36px">
+        {% for ic, t, d in [
+          ('factory', 'Вибір меблів від понад 70 виробників', 'Покажемо сильні та слабкі сторони кожної фабрики й пояснимо, чому схожі на вигляд меблі можуть мати кардинально різну вартість.'),
+          ('fabric', 'Найбільший вибір меблевих тканин', 'Велюр, мікровелюр, шеніл, рогожка, натуральна шкіра й тканини для вуличних меблів — від бюджетних до преміальних.'),
+          ('shield', 'Гарантія виробника від 18 місяців', "Гарантійні випадки вирішуємо разом із фабрикою: ремонт удома або на виробництві — залежно від характеру дефекту."),
+          ('split', 'Продаємо меблі під розтермінування', 'Оплата частинами на 5 платежів без переплат від ПриватБанку, Монобанку, ПУМБ і А-Банку — в шоурумі або дистанційно.'),
+          ('truck', 'Власна служба доставки', 'Доставка по Києву — 1200 грн, по Київській області — 1200 грн + 50 грн/км, по Україні — перевізниками.'),
+          ('tools', 'Надаємо послуги збирання', 'Занесемо на поверх і зберемо меблі за прозорими тарифами, опублікованими на сайті.')
+        ] %}
+        <div class="reason reveal">
+          <span class="reason__ic">{{ icon(ic, 'i--lg') }}</span>
+          <div><h3>{{ t }}</h3><p>{{ d }}</p></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ================= CONSULT (lead) ================= #}
+<section class="section section--dark" aria-labelledby="consult-title">
+  <div class="container consult">
+    <div>
+      <span class="eyebrow">Безкоштовна консультація</span>
+      <h2 class="h2" id="consult-title" style="margin-top:16px">Десятки виробників ліжок і матраців. <em style="color:var(--terra)">Як обрати найкраще на свій бюджет?</em></h2>
+      <p class="lead" style="color:#CFC6C0;margin-top:18px">Розкажіть, що шукаєте, — підберемо кілька варіантів і чесно порівняємо їх між собою.</p>
+      <div class="consult__points">
+        <div class="consult__point"><span class="n">01</span><div><b>Порівняємо фабрики</b><span>Сильні та слабкі сторони кожного виробника — без маркетингових казок.</span></div></div>
+        <div class="consult__point"><span class="n">02</span><div><b>Вкладемося в бюджет</b><span>Пояснимо, за що варто доплатити, а на чому можна заощадити.</span></div></div>
+        <div class="consult__point"><span class="n">03</span><div><b>Покажемо наживо</b><span>Частину моделей можна випробувати в шоурумі на Дніпровській набережній.</span></div></div>
+      </div>
+    </div>
+    {{ lead_inline('hc', 'Консультація (головна)', 'Отримати підбір', "Відповімо в робочі години шоуруму. Дзвінок, Viber або Telegram — як вам зручніше.", btn='Отримати підбір', comment="Наприклад: ліжко 160×200 з підйомним механізмом до 30 000 грн") }}
+  </div>
+</section>
+
+{# ================= PROMOS ================= #}
+<section class="section" aria-label="Акції та оплата частинами">
+  <div class="container promos">
+    <div class="promo promo--terra reveal">
+      <span class="eyebrow" style="color:#fff">Акція</span>
+      <h2 class="h2" style="max-width:420px">Знижка на комплект «ліжко + матрац»</h2>
+      <p style="max-width:380px;color:#fff">Купуєте ліжко разом із матрацом — гарантовано отримуєте знижку на комплект від 8000 грн. Не сумується з іншими знижками.</p>
+      <span class="promo__big" aria-hidden="true">5<sup>%</sup></span>
+      <button class="btn btn--light" type="button" data-modal="lead" data-lead-topic="Комплект ліжко + матрац −5%" data-lead-title="Підберемо комплект «ліжко + матрац» зі знижкою 5%" data-lead-sub="Розкажіть, яке ліжко та матрац шукаєте — запропонуємо сумісні варіанти та порахуємо вартість комплекту.">Підібрати комплект {{ icon('arrow', 'i--arrow') }}</button>
+    </div>
+    <div class="promo promo--light reveal" data-d="1">
+      <span class="eyebrow">Оплата частинами</span>
+      <h2 class="h3">Меблі зараз — оплата 5 платежами без переплат</h2>
+      <div class="banks">
+        <div class="bank"><b>ПриватБанк</b><span>Оплата частинами</span></div>
+        <div class="bank"><b>Монобанк</b><span>Покупка частинами</span></div>
+        <div class="bank"><b>ПУМБ</b><span>Покупка частинами</span></div>
+        <div class="bank"><b>А-Банк</b><span>Покупка частинами</span></div>
+      </div>
+      <p class="small muted">Оформлення в шоурумі або дистанційно. Не поширюється на меблеві тканини та шкіру.</p>
+      <a class="btn btn--dark" href="{{ u('uk/oplata-i-kredit/') }}">Умови розстрочки {{ icon('arrow', 'i--arrow') }}</a>
+    </div>
+  </div>
+</section>
+
+{# ================= HOW TO ORDER ================= #}
+<section class="section section--sand" aria-labelledby="steps-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">Прозорий процес</span>
+        <h2 class="h2" id="steps-title">Як замовити меблі в SOLOHA</h2>
+      </div>
+      <button class="btn btn--dark" type="button" data-modal="callback">Почати з консультації {{ icon('arrow', 'i--arrow') }}</button>
+    </div>
+    <ol class="steps" role="list">
+      {% for t, d in [
+        ('Ви обираєте товар', 'На сайті, в шоурумі або разом із менеджером — по телефону чи в месенджері.'),
+        ('Укладаємо договір', 'Фіксуємо модель, розмір, тканину, опції, ціну та строки.'),
+        ('Ви вносите 50% передоплати', 'Для товару в наявності достатньо 1000 грн авансу для бронювання.'),
+        ('Ваш товар виготовляється', 'Строк залежить від фабрики й вказаний у картці товару.'),
+        ('Ми доставляємо меблі', 'Власною службою по Києву та області, по Україні — перевізниками.'),
+        ('Ви робите кінцевий розрахунок', 'Решту суми сплачуєте після отримання та перевірки меблів.')
+      ] %}
+      <li class="step reveal" data-d="{{ loop.index0 }}">
+        <div class="step__n"><b>{{ loop.index }}</b></div>
+        <div><h3>{{ t }}</h3><p>{{ d }}</p></div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+{# ================= FABRICS ================= #}
+<section class="section" aria-labelledby="fab-title">
+  <div class="container fabrics">
+    <div>
+      <span class="eyebrow">Меблеві тканини</span>
+      <h2 class="h2" id="fab-title" style="margin-top:16px">Найбільший вибір тканин — і допомога з підбором</h2>
+      <p class="lead" style="margin-top:18px">Для перетяжки, пошиття чи нових меблів. Знижка 3% від 15 метрів і 8% — при замовленні рулону.</p>
+      <div class="segments">
+        <a class="segment" href="{{ u('uk/vybor-tkani-dlya-mebeli/') }}#budget"><div><b>Бюджетний сегмент</b><span>Мікровелюр Simple, шеніл Oslin, велюр Allure Premium</span></div>{{ icon('arrow') }}</a>
+        <a class="segment" href="{{ u('uk/vybor-tkani-dlya-mebeli/') }}#middle"><div><b>Середній сегмент</b><span>Велюр Тедді, велюр Zenit, шеніл Perla та Pesca</span></div>{{ icon('arrow') }}</a>
+        <a class="segment" href="{{ u('uk/vybor-tkani-dlya-mebeli/') }}#premium"><div><b>Преміум-сегмент</b><span>Велюр Рене, рогожка James, велюр Marseille</span></div>{{ icon('arrow') }}</a>
+      </div>
+      <div class="cluster" style="margin-top:28px">
+        <a class="btn" href="{{ u('uk/tkani/') }}">Каталог тканин {{ icon('arrow', 'i--arrow') }}</a>
+        <button class="btn btn--ghost" type="button" data-modal="lead" data-lead-topic="Підбір тканини" data-lead-title="Допоможемо підібрати тканину" data-lead-sub="Опишіть, для яких меблів тканина, чи є в домі тварини та діти, бажаний колір і бюджет — запропонуємо варіанти.">Допомогти з вибором</button>
+      </div>
+    </div>
+    <div class="swatches">
+      {% for i, name, meta in [(4, 'Велюр Тедді', '50 000 циклів · 400 г/м²'), (8, 'Велюр Рене', '95 000 циклів · 590 г/м²'), (11, 'Вельвет Lotus', '100 000 циклів · 325 г/м²')] %}
+      {% set f = M.fabric_swatches[i] %}
+      <figure class="swatch reveal" data-d="{{ loop.index0 }}">
+        <img src="{{ u(f.srcset[0][0]) }}" srcset="{% for r, w in f.srcset %}{{ u(r) }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="(max-width:760px) 33vw, 18vw" alt="Зразки кольорів тканини {{ name }}" loading="lazy" width="{{ f.w }}" height="{{ f.h }}">
+        <figcaption><b>{{ name }}</b><span>{{ meta }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ================= SHOWROOM ================= #}
+<section class="section section--sand" aria-labelledby="show-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">Шоурум у Києві</span>
+        <h2 class="h2" id="show-title">Приходьте полежати на матрацах і посидіти на диванах</h2>
+      </div>
+    </div>
+    <div class="showroom">
+      <div class="showroom__gallery">
+        {% for img in M.showroom[:6] %}
+        <figure class="reveal" data-d="{{ loop.index0 }}">
+          <button type="button" data-lightbox="{{ u(img.srcset[-1][0]) }}" aria-label="Відкрити фото шоуруму {{ loop.index }}">
+            <img src="{{ u(img.srcset[0][0] if not loop.first else img.srcset[1][0]) }}" srcset="{% for r, w in img.srcset %}{{ u(r) }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="{{ '(max-width:1024px) 100vw, 40vw' if loop.first else '(max-width:760px) 50vw, 18vw' }}" alt="Шоурум SOLOHA — фото {{ loop.index }}" loading="lazy" width="{{ img.w }}" height="{{ img.h }}">
+          </button>
+        </figure>
+        {% endfor %}
+      </div>
+      <div class="showroom__info reveal">
+        <div class="info-rows">
+          <div class="info-row"><span class="info-row__ic">{{ icon('pin') }}</span><div><b>{{ SITE.address }}</b><span>{{ SITE.address_note|capitalize }} для відвідувачів</span></div></div>
+          <div class="info-row"><span class="info-row__ic">{{ icon('clock') }}</span><div><b>Графік роботи</b><span>{% for h in SITE.hours %}{{ h[0] }}: {{ h[1] }}{{ '<br>'|safe if not loop.last }}{% endfor %}</span></div></div>
+          <div class="info-row"><span class="info-row__ic">{{ icon('phone') }}</span><div><b>{% for ph in SITE.phones %}<a href="{{ ph.href }}" data-track="phone">{{ ph.label }}</a>{{ ', ' if not loop.last }}{% endfor %}</b><span>Viber і Telegram — для фото й відео моделей</span></div></div>
+        </div>
+        <button class="video-link" type="button" data-video="{{ SITE.showroom_video }}">
+          <span class="video-link__thumb"><img src="https://i.ytimg.com/vi/{{ SITE.showroom_video }}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="video-link__play">{{ icon('play', 'i--sm i--fill') }}</span></span>
+          <span><b>Відеоекскурсія шоурумом</b><span>Подивіться асортимент до візиту</span></span>
+        </button>
+        <div class="grid" style="--gap:10px;margin-top:auto">
+          <button class="btn btn--lg btn--block" type="button" data-modal="visit">{{ icon('calendar') }}Запланувати візит</button>
+          <a class="btn btn--ghost btn--block" href="{{ SITE.map_link }}" target="_blank" rel="noopener">{{ icon('pin', 'i--sm') }}Прокласти маршрут</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ================= REVIEWS ================= #}
+<section class="section" aria-labelledby="rev-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">Відгуки</span>
+        <h2 class="h2" id="rev-title">Що кажуть покупці</h2>
+      </div>
+      <div class="rating-sum">
+        {% if RSTATS.avg %}<span class="rating-sum__num">{{ RSTATS.avg }}</span>{% endif %}
+        <div>{{ stars(5) }}<p class="small muted" style="margin-top:6px">{{ RSTATS.count }} відгуків про менеджерів,<br>якість товару та доставку</p></div>
+      </div>
+    </div>
+    <div class="reviews-grid reviews-grid--home">
+      {% for r in reviews %}{{ review_card(r) }}{% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:24px"><a class="btn btn--ghost btn--lg" href="{{ u('uk/otzivi/') }}">Усі {{ RSTATS.count }} відгуків {{ icon('arrow', 'i--arrow') }}</a></div>
+  </div>
+</section>
+
+{# ================= FAQ ================= #}
+{% include "_faq.html" %}
+
+{# ================= FINAL CTA ================= #}
+<section class="section--tight" style="padding-bottom:var(--section)">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="cta-band__bg" aria-hidden="true"><img src="{{ u(M.cta.srcset[0][0]) }}" alt="" loading="lazy" width="{{ M.cta.w }}" height="{{ M.cta.h }}"></div>
+      <div>
+        <h2 class="h2">Не знаєте, з чого почати?</h2>
+        <p class="lead" style="color:#CFC6C0;margin-top:14px">Дайте відповідь на 3 запитання — і менеджер підготує добірку під ваш розмір та бюджет.</p>
+      </div>
+      <div class="cta-band__actions">
+        <button class="btn btn--lg" type="button" data-modal="quiz">Пройти підбір {{ icon('arrow', 'i--arrow') }}</button>
+        <a class="btn btn--lg btn--outline-light" href="{{ SITE.phones[0].href }}" data-track="phone">{{ icon('phone', 'i--sm') }}{{ SITE.phones[0].label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

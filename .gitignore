@@ -1,0 +1,7 @@
+tools/.cache/
+__pycache__/
+node_modules/
+api/config.php
+api/leads.log
+docs/api/config.php
+docs/api/leads.log

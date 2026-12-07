@@ -1,0 +1,32 @@
+{% set faqs = [
+  ('Скільки коштує доставка меблів?', "<p>По Києву меблі (дивани, крісла, ліжка, столи та стільці) доставляє наша служба — <strong>1200 грн</strong>. По Київській області — <strong>1200 грн + 50 грн за 1 км</strong>. По Україні — Нова Пошта, Delivery або догруз; вартість розраховується індивідуально.</p><p>Безкаркасні меблі та вакуумовані (скручені) матраци доставляємо <strong>безкоштовно</strong> до відділення Нової Пошти. Занос і збирання — за <a href='" ~ u('uk/dostavka/') ~ "'>тарифами</a>.</p>"),
+  ('Чи можна купити меблі частинами?', "<p>Так. Оформлюємо оплату частинами на <strong>5 платежів без переплат</strong> від ПриватБанку, Монобанку, ПУМБ та А-Банку — у шоурумі або дистанційно. Пропозиція не поширюється на меблеві тканини та шкіру; при покупці частинами знижки не надаються. <a href='" ~ u('uk/oplata-i-kredit/') ~ "'>Детальніше про умови</a>.</p>"),
+  ('Яку передоплату потрібно внести?', "<p>Якщо товар є на складі — достатньо <strong>1000 грн авансу</strong> для бронювання, решту ви сплачуєте при отриманні. Для меблів, що виготовляються під замовлення, — <strong>50% передоплати</strong> за договором. Меблеві тканини та шкіра — 100% передоплата, бо їх відрізають від рулону під ваше замовлення.</p>"),
+  ('Скільки часу чекати на замовлення?', "<p>Зазвичай <strong>3–5 днів</strong>, якщо товар є на складі. Для меблів у нестандартному кольорі — від 1 тижня. Строки виготовлення під замовлення залежать від фабрики й вказані в картці кожного товару. Меблеві тканини та шкіра — 3–5 днів.</p>"),
+  ('Яка гарантія на меблі?', "<p>Гарантія — <strong>18 місяців</strong> з дня передачі виробу. Недоліки, що виникли з вини виробника, усуває сервісна служба фабрики — вдома або на виробництві. Для деяких моделей виробник дає довшу гарантію — вона вказана в описі товару. <a href='" ~ u('uk/garantiya/') ~ "'>Умови гарантії</a>.</p>"),
+  ('Чи можна повернути або обміняти товар?', "<p>Так, протягом <strong>14 днів</strong> згідно із Законом «Про захист прав споживачів», якщо товар новий, не збирався і не використовувався, збережено упаковку та маркування. Не підлягають поверненню уцінені товари, вироби за індивідуальним замовленням, а також матраци, подушки й наматрацники з порушеною упаковкою. <a href='" ~ u('uk/obmen-i-vozvrat/') ~ "'>Детальніше</a>.</p>"),
+  ('Які знижки діють?', "<p>Комплект «ліжко + матрац» — <strong>5%</strong> (від 8000 грн). Повторне замовлення, 100% передоплата, пенсіонерам, людям з інвалідністю та учасникам АТО — 2% (від 4000 грн). Меблеві тканини: 3% від 15 м, 8% — від рулону. Знижки не сумуються і не діють на акційний товар. <a href='" ~ u('uk/akcii-i-podarki/') ~ "'>Усі акції</a>.</p>")
+] %}
+<section class="section section--sand" aria-labelledby="faq-title">
+  <div class="container faq">
+    <div>
+      <span class="eyebrow">Часті запитання</span>
+      <h2 class="h2" id="faq-title" style="margin-top:16px">Відповіді до того, як ви запитаєте</h2>
+      <p class="muted" style="margin-top:16px;max-width:380px">Не знайшли відповідь? Менеджер підкаже по телефону або в месенджері.</p>
+      <div class="cluster" style="margin-top:24px">
+        <button class="btn btn--dark" type="button" data-modal="callback">Поставити запитання</button>
+        <a class="msg-link msg-link--viber" href="{{ SITE.viber }}" aria-label="Написати у Viber" data-track="viber">{{ icon('viber') }}</a>
+        <a class="msg-link msg-link--tg" href="{{ SITE.telegram }}" target="_blank" rel="noopener" aria-label="Написати в Telegram" data-track="telegram">{{ icon('telegram') }}</a>
+      </div>
+    </div>
+    <div class="acc">
+      {% for q, a in faqs %}
+      <div class="acc__item">
+        <h3><button class="acc__q" type="button" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="faq-{{ loop.index }}" id="faq-q{{ loop.index }}" data-faq>{{ q }}<span class="acc__ic" aria-hidden="true">{{ icon('plus', 'i--sm') }}</span></button></h3>
+        <div class="acc__a" id="faq-{{ loop.index }}" role="region" aria-labelledby="faq-q{{ loop.index }}"><div><div class="prose">{{ a|safe }}</div></div></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in faqs %}{"@type":"Question","name":{{ q|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ a|striptags|tojson }}}}{{ ',' if not loop.last }}{% endfor %}]}</script>

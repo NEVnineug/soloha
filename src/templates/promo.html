@@ -1,0 +1,27 @@
+{% extends "info_base.html" %}
+{% block heading %}Акції та знижки{% endblock %}
+{% block intro %}Поточні пропозиції SOLOHA. Знижки між собою не сумуються і не поширюються на акційний товар.{% endblock %}
+{% block body %}
+<div class="promo promo--terra" style="min-height:320px">
+  <span class="eyebrow" style="color:#fff">Постійна акція</span>
+  <h2 class="h2" style="max-width:460px">Знижка на комплект «ліжко + матрац»</h2>
+  <p style="max-width:420px;color:#fff">При купівлі ліжка з матрацом ви гарантовано отримуєте знижку на комплект меблів. Діє на комплект від 8000 грн.</p>
+  <span class="promo__big" aria-hidden="true">5<sup>%</sup></span>
+  <button class="btn btn--light" type="button" data-modal="lead" data-lead-topic="Комплект ліжко + матрац −5%" data-lead-title="Підберемо комплект зі знижкою 5%" data-lead-sub="Розкажіть, яке ліжко та матрац шукаєте — запропонуємо сумісні варіанти та порахуємо вартість.">Підібрати комплект {{ icon('arrow', 'i--arrow') }}</button>
+</div>
+<div class="kpis">
+  <a class="kpi" href="{{ u('uk/oplata-i-kredit/') }}#parts">{{ icon('split', 'i--lg') }}<span class="kpi__val">5 <small>платежів</small></span><span class="kpi__label">Оплата частинами без переплат від чотирьох банків</span></a>
+  <a class="kpi" href="{{ u('uk/myagkaya-mebel/mebel-beskarkasnaya/') }}">{{ icon('truck', 'i--lg') }}<span class="kpi__val">0 <small>грн</small></span><span class="kpi__label">Безкоштовна доставка безкаркасних меблів по Україні</span></a>
+  <a class="kpi" href="{{ u('uk/tkani/') }}">{{ icon('fabric', 'i--lg') }}<span class="kpi__val">до 8<small>%</small></span><span class="kpi__label">На меблеві тканини: 3% від 15 м, 8% — від рулону</span></a>
+  <a class="kpi" href="{{ u('uk/rasprodazha/') }}">{{ icon('percent', 'i--lg') }}<span class="kpi__val">Розпродаж</span><span class="kpi__label">Товари зі знижкою та зразки з виставки шоуруму</span></a>
+</div>
+<div class="card">
+  <h2>Програма лояльності</h2>
+  <ul class="list-check">
+    <li><b>2%</b> — на повторне замовлення</li>
+    <li><b>2%</b> — при 100% передоплаті</li>
+    <li><b>2%</b> — пенсіонерам, людям з інвалідністю та учасникам АТО (від 4000 грн, за наявності документів)</li>
+  </ul>
+  <p class="small muted" style="margin-top:16px">Знижки не поширюються на корпусні меблі, меблі виробника BRN, замовлення до 4000 грн, а також на покупку частинами. <a class="link" href="{{ u('uk/oplata-i-kredit/') }}#loyalty">Повна таблиця знижок</a></p>
+</div>
+{% endblock %}

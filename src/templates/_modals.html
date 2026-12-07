@@ -1,0 +1,179 @@
+{% from "_macros.html" import contact_fields, success with context %}
+
+{# Callback #}
+<div class="modal" id="m-callback" aria-hidden="true">
+  <div class="modal__overlay" data-close></div>
+  <form class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mcb-t" data-lead-form="Зворотний дзвінок" novalidate>
+    <button class="modal__close" type="button" data-close aria-label="Закрити">{{ icon('close') }}</button>
+    <div data-form-body>
+      <h2 class="modal__title" id="mcb-t">Передзвонимо у зручний для вас час</h2>
+      <p class="modal__sub">Залиште номер — менеджер зателефонує, відповість на запитання про меблі, наявність, доставку чи розстрочку.</p>
+      <div class="form-grid" style="margin-top:22px">
+        <div class="field">
+          <span class="field__label">Коли зателефонувати?</span>
+          <div class="seg">
+            <input type="radio" id="cb-t1" name="when" value="Якомога швидше" checked><label for="cb-t1">{{ icon('bolt', 'i--sm') }}Якомога швидше</label>
+            <input type="radio" id="cb-t2" name="when" value="10:00–13:00"><label for="cb-t2">10–13</label>
+            <input type="radio" id="cb-t3" name="when" value="13:00–16:00"><label for="cb-t3">13–16</label>
+            <input type="radio" id="cb-t4" name="when" value="16:00–18:00"><label for="cb-t4">16–18</label>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px">{{ contact_fields('cb', messenger=false, btn='Чекаю на дзвінок') }}</div>
+    </div>
+    {{ success('Дякуємо! Ми передзвонимо', "Менеджер зателефонує у вибраний час (у робочі години шоуруму).") }}
+  </form>
+</div>
+
+{# Generic lead (consultation / fabric / bed+mattress etc.) #}
+<div class="modal" id="m-lead" aria-hidden="true">
+  <div class="modal__overlay" data-close></div>
+  <form class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mld-t" data-lead-form="Консультація" novalidate>
+    <button class="modal__close" type="button" data-close aria-label="Закрити">{{ icon('close') }}</button>
+    <div data-form-body>
+      <h2 class="modal__title" id="mld-t" data-lead-title>Безкоштовна консультація</h2>
+      <p class="modal__sub" data-lead-sub>Порівняємо моделі різних фабрик, підкажемо сильні й слабкі сторони та допоможемо вкластися в бюджет.</p>
+      <input type="hidden" name="topic" data-lead-topic>
+      <div style="margin-top:22px">{{ contact_fields('ld', comment="Що шукаєте: модель, розмір, бюджет…", btn='Отримати консультацію') }}</div>
+    </div>
+    {{ success() }}
+  </form>
+</div>
+
+{# Quick order (one click) #}
+<div class="modal" id="m-order" aria-hidden="true">
+  <div class="modal__overlay" data-close></div>
+  <form class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mor-t" data-lead-form="Швидке замовлення" novalidate>
+    <button class="modal__close" type="button" data-close aria-label="Закрити">{{ icon('close') }}</button>
+    <div data-form-body>
+      <h2 class="modal__title" id="mor-t">Швидке замовлення</h2>
+      <p class="modal__sub">Без реєстрації та кошика. Менеджер передзвонить, уточнить розмір, тканину, наявність і вартість доставки.</p>
+      <div class="modal__product" data-order-product></div>
+      <input type="hidden" name="product" data-order-name>
+      <input type="hidden" name="options" data-order-options>
+      <div style="margin-top:18px">{{ contact_fields('or', btn='Замовити', comment="Колір, тканина, розмір або питання до менеджера") }}</div>
+    </div>
+    {{ success('Дякуємо за замовлення!', "Ми зв'яжемося з вами найближчим часом, щоб підтвердити деталі. Оплата — лише після погодження.") }}
+  </form>
+</div>
+
+{# Showroom visit #}
+<div class="modal" id="m-visit" aria-hidden="true">
+  <div class="modal__overlay" data-close></div>
+  <form class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mvs-t" data-lead-form="Візит у шоурум" novalidate>
+    <button class="modal__close" type="button" data-close aria-label="Закрити">{{ icon('close') }}</button>
+    <div data-form-body>
+      <h2 class="modal__title" id="mvs-t">Запланувати візит у шоурум</h2>
+      <p class="modal__sub">{{ SITE.address }} ({{ SITE.address_note }}). Підготуємо до вашого приходу моделі, які хочете побачити, і зразки тканин.</p>
+      <div class="form-grid" style="margin-top:22px">
+        <div class="form-row">
+          <div class="field"><label for="vs-date">Бажана дата</label><input class="input" id="vs-date" name="date" type="date" data-min-today></div>
+          <div class="field"><label for="vs-time">Час</label>
+            <select class="select" id="vs-time" name="time"><option>10:00–12:00</option><option>12:00–14:00</option><option>14:00–16:00</option><option>16:00–18:00</option><option>18:00–19:00 (лише субота)</option></select>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px">{{ contact_fields('vs', messenger=false, comment="Що хочете подивитися: ліжка, матраци, дивани, тканини…", btn='Записатися') }}</div>
+      <p class="form-note" style="margin-top:10px">{% for h in SITE.hours %}{{ h[0] }}: {{ h[1] }}{{ ' · ' if not loop.last }}{% endfor %}</p>
+    </div>
+    {{ success('Чекаємо на вас у шоурумі!', "Менеджер зв'яжеться, щоб підтвердити час візиту.") }}
+  </form>
+</div>
+
+{# Checkout (cart) #}
+<div class="modal" id="m-checkout" aria-hidden="true">
+  <div class="modal__overlay" data-close></div>
+  <form class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mck-t" data-lead-form="Замовлення з кошика" novalidate>
+    <button class="modal__close" type="button" data-close aria-label="Закрити">{{ icon('close') }}</button>
+    <div data-form-body>
+      <h2 class="modal__title" id="mck-t">Оформлення замовлення</h2>
+      <p class="modal__sub">Менеджер перевірить наявність, погодить опції, доставку та форму оплати — і лише тоді підтвердить замовлення.</p>
+      <div class="modal__product" data-checkout-summary></div>
+      <input type="hidden" name="cart" data-checkout-cart>
+      <div class="form-grid" style="margin-top:18px">
+        <div class="field">
+          <span class="field__label">Доставка</span>
+          <div class="seg">
+            <input type="radio" id="ck-d1" name="delivery" value="Київ (служба доставки SOLOHA)" checked><label for="ck-d1">По Києву</label>
+            <input type="radio" id="ck-d2" name="delivery" value="Київська область"><label for="ck-d2">Київська обл.</label>
+            <input type="radio" id="ck-d3" name="delivery" value="По Україні"><label for="ck-d3">По Україні</label>
+            <input type="radio" id="ck-d4" name="delivery" value="Самовивіз із шоуруму"><label for="ck-d4">Самовивіз</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field__label">Оплата</span>
+          <div class="seg">
+            <input type="radio" id="ck-p1" name="payment" value="Обговорю з менеджером" checked><label for="ck-p1">Обговорю з менеджером</label>
+            <input type="radio" id="ck-p2" name="payment" value="Оплата частинами"><label for="ck-p2">Оплата частинами</label>
+            <input type="radio" id="ck-p3" name="payment" value="Карткою / готівкою"><label for="ck-p3">Карткою / готівкою</label>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px">{{ contact_fields('ck', comment="Місто, адреса, поверх / ліфт, потрібне збирання…", btn='Надіслати замовлення') }}</div>
+    </div>
+    {{ success('Замовлення прийнято!', "Менеджер зв'яжеться з вами, щоб підтвердити наявність, опції та доставку.") }}
+  </form>
+</div>
+
+{# Quiz #}
+<div class="modal" id="m-quiz" aria-hidden="true">
+  <div class="modal__overlay" data-close></div>
+  <form class="modal__box modal__box--wide" role="dialog" aria-modal="true" aria-labelledby="mqz-t" data-lead-form="Підбір меблів (квіз)" data-quiz novalidate>
+    <button class="modal__close" type="button" data-close aria-label="Закрити">{{ icon('close') }}</button>
+    <div data-form-body>
+      <span class="eyebrow">Підбір за 1 хвилину</span>
+      <h2 class="modal__title" id="mqz-t" style="margin-top:10px">Підберемо меблі під ваш бюджет — без переплат</h2>
+      <div class="quiz__progress" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+
+      <fieldset class="quiz__step is-active" data-step style="border:0;padding:0;margin:0">
+        <legend class="quiz__q">Що шукаєте?</legend>
+        <div class="quiz__opts">
+          {% for v, ic in [('Ліжко','bed'),('Матрац','mattress'),('Ліжко + матрац (−5%)','gift'),('Диван або крісло','sofa'),('Тканина для меблів','fabric'),('Інше','grid')] %}
+          <input type="radio" id="q1-{{ loop.index }}" name="q_what" value="{{ v }}" {{ 'checked' if loop.first }}><label for="q1-{{ loop.index }}">{{ icon(ic) }}{{ v }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset class="quiz__step" data-step style="border:0;padding:0;margin:0">
+        <legend class="quiz__q">Який розмір або формат?</legend>
+        <div class="quiz__opts">
+          {% for v in ['Односпальне (80–90 см)','Півтораспальне (120–140 см)','Двоспальне 160 см','180–200 см','Нестандартний розмір','Поки не знаю — порадьте'] %}
+          <input type="radio" id="q2-{{ loop.index }}" name="q_size" value="{{ v }}" {{ 'checked' if loop.last }}><label for="q2-{{ loop.index }}">{{ v }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset class="quiz__step" data-step style="border:0;padding:0;margin:0">
+        <legend class="quiz__q">На який бюджет орієнтуєтесь?</legend>
+        <div class="quiz__opts">
+          {% for v in ['До 10 000 грн','10 000–20 000 грн','20 000–35 000 грн','Понад 35 000 грн','Хочу порадитися'] %}
+          <input type="radio" id="q3-{{ loop.index }}" name="q_budget" value="{{ v }}" {{ 'checked' if loop.last }}><label for="q3-{{ loop.index }}">{{ v }}</label>
+          {% endfor %}
+        </div>
+        <label class="check" style="margin-top:16px"><input type="checkbox" name="q_parts" value="Цікавить оплата частинами"> Цікавить оплата частинами на 5 платежів без переплат</label>
+      </fieldset>
+
+      <div class="quiz__step" data-step>
+        <p class="quiz__q">Куди надіслати добірку?</p>
+        <p class="muted small" style="margin:-6px 0 16px">Менеджер підготує варіанти від різних виробників і чесно пояснить, чим вони відрізняються.</p>
+        {{ contact_fields('qz', btn='Отримати добірку') }}
+      </div>
+
+      <div class="quiz__nav">
+        <button class="btn btn--ghost" type="button" data-quiz-prev hidden>{{ icon('arrow-l') }}Назад</button>
+        <span class="small muted" data-quiz-count>Крок 1 з 4</span>
+        <button class="btn btn--dark" type="button" data-quiz-next>Далі {{ icon('arrow', 'i--arrow') }}</button>
+      </div>
+    </div>
+    {{ success('Дякуємо! Готуємо добірку', "Менеджер зв'яжеться з вами найближчим часом і запропонує варіанти під ваш запит.") }}
+  </form>
+</div>
+
+{# Lightbox / video #}
+<div class="modal lightbox" id="m-media" aria-hidden="true">
+  <div class="modal__overlay" data-close></div>
+  <div class="modal__box modal__box--media" role="dialog" aria-modal="true" aria-label="Перегляд">
+    <button class="modal__close" type="button" data-close aria-label="Закрити">{{ icon('close') }}</button>
+    <div data-media-body></div>
+  </div>
+</div>

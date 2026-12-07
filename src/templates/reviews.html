@@ -1,0 +1,19 @@
+{% extends "info_base.html" %}
+{% from "_macros.html" import review_card, stars with context %}
+{% block eyebrow %}Відгуки{% endblock %}
+{% block heading %}Відгуки про магазин{% endblock %}
+{% block intro %}{{ RSTATS.count }} відгуків покупців про роботу менеджерів, якість товару та службу доставки.{% endblock %}
+{% block body %}
+<div class="card" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+  <div class="rating-sum">
+    {% if RSTATS.avg %}<span class="rating-sum__num">{{ RSTATS.avg }}</span>{% endif %}
+    <div>{{ stars(5) }}<p class="small muted" style="margin-top:6px">Середня оцінка за {{ RSTATS.rated }} відгуками з оцінками</p></div>
+  </div>
+  <button class="btn" type="button" data-modal="lead" data-lead-topic="Відгук про магазин" data-lead-title="Залишити відгук" data-lead-sub="Розкажіть про ваш досвід покупки — нам важлива кожна думка. Ми опублікуємо відгук після модерації.">Залишити відгук</button>
+</div>
+<div class="reviews-grid reviews-grid--2" data-paged="12">
+  {% for r in reviews %}{{ review_card(r) }}{% endfor %}
+</div>
+<div style="text-align:center"><button class="btn btn--ghost btn--lg" type="button" data-more>Показати ще</button></div>
+{% endblock %}
+{% block help %}{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "info_base.html" %}
+{% block heading %}Оплата онлайн{% endblock %}
+{% block intro %}Оплатіть погоджене з менеджером замовлення зі смартфона за посиланням або за повними реквізитами — через ПК, касу банку чи термінал.{% endblock %}
+{% block body %}
+<div class="card">
+  <span class="eyebrow">Спосіб 1</span>
+  <h2 style="margin-top:12px">Зі смартфона — за 1 хвилину</h2>
+  <ol class="list-num">
+    <li>Відкрийте посилання для оплати та введіть суму до сплати.</li>
+    <li>Відкриється застосунок вашого банку — у призначенні платежу вкажіть номер замовлення після символу «№».</li>
+  </ol>
+  <a class="btn btn--lg" href="https://ibanoplata.com/iban-qr/ffc9ded4676a462ab5dd352eec1445bf" target="_blank" rel="noopener" style="margin-top:22px">{{ icon('card', 'i--sm') }}Перейти до оплати</a>
+</div>
+<div>
+  <span class="eyebrow">Спосіб 2</span>
+  <h2 class="h3" style="margin:12px 0 18px">Повні реквізити — для ПК, каси банку або терміналу</h2>
+  <dl class="req">
+    <dt>Отримувач</dt><dd>ФОП Клименко Сергій Леонідович</dd>
+    <dt>ЄДРПОУ</dt><dd><span>3618412034</span><button class="copy-btn" type="button" data-copy="3618412034">Копіювати</button></dd>
+    <dt>IBAN</dt><dd><span>UA093220010000026004380123879</span><button class="copy-btn" type="button" data-copy="UA093220010000026004380123879">Копіювати</button></dd>
+    <dt>Банк</dt><dd>АТ «УНІВЕРСАЛ БАНК»</dd>
+    <dt>Призначення платежу</dt><dd>Оплата за товар по замовленню № (вкажіть номер замовлення)</dd>
+  </dl>
+</div>
+<div class="callout callout--info">{{ icon('info') }}<div>Оплачуйте лише після підтвердження замовлення менеджером — він назве точну суму та номер замовлення.</div></div>
+{% endblock %}

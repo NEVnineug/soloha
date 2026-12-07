@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <div class="container container--narrow" style="text-align:center">
+    <p class="display" style="color:var(--terra-600)">404</p>
+    <h1 class="h2" style="margin-top:16px">Такої сторінки немає</h1>
+    <p class="lead" style="margin:16px auto 0;max-width:560px">Можливо, товар уже знято з продажу або адреса змінилася. Перейдіть до каталогу або скористайтеся пошуком.</p>
+    <div class="cluster" style="justify-content:center;margin-top:32px">
+      <a class="btn btn--lg" href="{{ u() }}">На головну</a>
+      <button class="btn btn--lg btn--ghost" type="button" data-open-search>{{ icon('search', 'i--sm') }}Пошук по каталогу</button>
+    </div>
+    <div class="cluster" style="justify-content:center;margin-top:40px">{% for c in CATS %}<a class="chip" href="{{ u(c.url) }}">{{ c.name }}</a>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

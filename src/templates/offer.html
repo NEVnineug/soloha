@@ -1,0 +1,12 @@
+{% extends "info_base.html" %}
+{% block eyebrow %}Документи{% endblock %}
+{% block heading %}Договір публічної оферти{% endblock %}
+{% block intro %}Умови купівлі-продажу товарів дистанційним способом в інтернет-магазині SOLOHA.{% endblock %}
+{% block body %}
+<div class="card"><div class="prose" style="max-width:none">
+{% for kind, t in offer[1:] %}
+  {% if t|length < 70 and t[:2]|trim|replace('.', '')|int(0) > 0 and t.count('.') <= 1 %}<h2>{{ t }}</h2>{% else %}<p>{{ t }}</p>{% endif %}
+{% endfor %}
+</div></div>
+{% endblock %}
+{% block help %}{% endblock %}

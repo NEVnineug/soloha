@@ -1,0 +1,46 @@
+{% extends "info_base.html" %}
+{% from "_macros.html" import lead_inline with context %}
+{% block heading %}Як обрати тканину для меблів{% endblock %}
+{% block intro %}Рекомендовані тканини в трьох цінових сегментах: зносостійкість, щільність і практичні властивості. До кожної — короткий відеоогляд.{% endblock %}
+{% block body %}
+{% set tiers = [
+ ('budget', 'Бюджетний сегмент', 'Практичні тканини на кожен день', [
+   ('Мікровелюр Simple', 'Divotex', 0, ['Легкий догляд','Антикіготь'], '70 000', '270', 'fYcr3qHthwU'),
+   ('Шеніл Oslin', 'Unitex', 1, ['Приємна на дотик'], '80 000', '330', 'sLjHUl-68HE'),
+   ('Велюр Allure Premium', 'Artex', 2, ['Легкий догляд','Антикіготь','Водовідштовхувальна'], '50 000', '390', 'yjYeyW-aRi8')]),
+ ('middle', 'Середній сегмент', 'Баланс ціни, щільності та тактильності', [
+   ('Велюр Тедді', 'Мебтекс', 4, ['Легкий догляд','Антикіготь'], '50 000', '400', 'orPL2EdYHu4'),
+   ('Велюр Zenit', 'Divotex', 5, ['Легкий догляд','Антикіготь'], '85 000', '440', 'xYFq_zF4jRA'),
+   ('Шеніл Perla та Pesca', 'Unitex', 6, ['Легкий догляд','Приємна на дотик'], '55 000', '340', '7rDoL2irwXU')]),
+ ('premium', 'Преміум-сегмент', 'Максимальна щільність і зносостійкість', [
+   ('Велюр Рене', 'Estetica', 8, ['Легкий догляд','Антикіготь'], '95 000', '590', 'GgLyFqcxB80'),
+   ('Рогожка James', 'Estetica', 9, ['Легкий догляд','Антикіготь'], '95 000', '545', 'k8vVtOEnjsg'),
+   ('Велюр Marseille', 'Dekora Group', 10, ['Легкий догляд','Антикіготь'], '100 000', '440', 'iZlLFRdWYJ0')]),
+ ('beanbag', 'Для безкаркасних меблів', 'Вельвет, що витримує активне використання', [
+   ('Вельвет Lotus', 'Exim Textile', 11, ['Легкий догляд','Антикіготь'], '100 000', '325', 'ziVXBR_M_q8'),
+   ('Вельвет Tilia', 'Dekora Group', 12, ['Легкий догляд','Антикіготь'], '100 000', '420', 'Jkbe8xmhFSk')])
+] %}
+<nav class="cluster" aria-label="Сегменти">{% for id, t, s, items in tiers %}<a class="chip" href="#{{ id }}">{{ t }}</a>{% endfor %}</nav>
+{% for id, t, s, items in tiers %}
+<section class="fabric-tier" id="{{ id }}">
+  <div class="fabric-tier__head"><h2 class="h3">{{ t }}</h2><span class="muted">{{ s }}</span></div>
+  <div class="fcards">
+    {% for name, maker, img, feats, wear, dens, vid in items %}{% set f = M.fabric_swatches[img] %}
+    <article class="fcard">
+      <div class="fcard__img"><img src="{{ u(f.srcset[0][0]) }}" srcset="{% for r, w in f.srcset %}{{ u(r) }} {{ w }}w{{ ', ' if not loop.last }}{% endfor %}" sizes="(max-width:760px) 100vw, 300px" alt="Палітра кольорів: {{ name }}" loading="lazy" width="{{ f.w }}" height="{{ f.h }}"></div>
+      <div class="fcard__body">
+        <h3>{{ name }}<span>{{ maker }}</span></h3>
+        <div class="fcard__stats"><div><b>{{ wear }}</b><span>циклів зносостійкості</span></div><div><b>{{ dens }} г/м²</b><span>щільність</span></div></div>
+        <div class="fcard__feat">{% for x in feats %}<span>{{ x }}</span>{% endfor %}</div>
+        <button class="text-btn" type="button" data-video="{{ vid }}">{{ icon('play', 'i--sm i--fill') }}Відеоогляд</button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+<div class="callout callout--info">{{ icon('info') }}<div>Зносостійкість у циклах (тест Мартіндейла) показує, скільки циклів тертя витримує тканина. Чим вища щільність — тим «щільніша» і, як правило, довговічніша тканина.</div></div>
+{% endblock %}
+{% block help %}
+{{ lead_inline('fg', 'Підбір тканини', 'Допоможемо підібрати тканину', "Розкажіть, для яких меблів тканина, чи є вдома тварини та діти, бажаний колір — підберемо варіанти й надішлемо фото.", btn='Підібрати тканину', comment="Для дивана, є кіт, хочеться світло-сірий…") }}
+{% endblock %}

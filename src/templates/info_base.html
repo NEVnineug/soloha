@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import crumbs_nav, lead_inline with context %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    {{ crumbs_nav([('Покупцям', None), (self.heading()|trim, None)] if self.group()|trim == 'buyers' else [(self.heading()|trim, None)], u) }}
+    <span class="eyebrow">{% block eyebrow %}Покупцям{% endblock %}</span>
+    <h1 class="h1" style="margin-top:14px">{% block heading %}{% endblock %}</h1>
+    <p class="lead">{% block intro %}{% endblock %}</p>
+  </div>
+</section>
+<div class="container info-layout">
+  <nav class="side-nav" aria-label="Розділи для покупців">
+    <p>Покупцям</p>
+    {% for href, name, ic in [
+      ('uk/dostavka/', 'Доставка та збирання', 'truck'),
+      ('uk/oplata-i-kredit/', 'Оплата і розстрочка', 'split'),
+      ('uk/oplata-onlajn/', 'Оплата онлайн', 'card'),
+      ('uk/akcii-i-podarki/', 'Акції та знижки', 'gift'),
+      ('uk/garantiya/', 'Гарантія', 'shield'),
+      ('uk/obmen-i-vozvrat/', 'Обмін та повернення', 'return'),
+      ('uk/vybor-tkani-dlya-mebeli/', 'Як обрати тканину', 'fabric'),
+      ('uk/otzivi/', 'Відгуки', 'star'),
+      ('uk/eksperty-mebeli/', 'Про нас', 'heart'),
+      ('uk/kontakty/', 'Контакти', 'pin')
+    ] %}
+    <a href="{{ u(href) }}"{% if href == path %} aria-current="page"{% endif %}>{{ icon(ic) }}{{ name }}</a>
+    {% endfor %}
+    <div class="side-nav__help">
+      <b>Залишилися запитання?</b>
+      Менеджер відповість у робочі години шоуруму.
+      <a href="{{ SITE.phones[0].href }}" data-track="phone">{{ SITE.phones[0].label }}</a>
+    </div>
+  </nav>
+  <div class="content">
+    {% block body %}{% endblock %}
+    {% block help %}
+    {{ lead_inline('ip', 'Запитання: ' ~ (self.heading()|trim), 'Потрібна допомога?', "Розрахуємо доставку, підкажемо умови оплати чи гарантії — залиште номер, і менеджер зв'яжеться з вами.", btn='Зв\'яжіться зі мною', comment="Ваше запитання") }}
+    {% endblock %}
+  </div>
+</div>
+{% endblock %}
+{% block group %}buyers{% endblock %}

@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pcard, crumbs_nav with context %}
+{% block og_image %}{{ p.img }}{% endblock %}
+{% block head %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ p.name|tojson }},"image":[{% for g in p.gallery %}"{{ SITE.base_url }}{{ g }}"{{ ',' if not loop.last }}{% endfor %}],"sku":{{ p.code|tojson }}{% if p.brand %},"brand":{"@type":"Brand","name":{{ p.brand|tojson }}}{% endif %},"offers":{"@type":"Offer","url":"{{ canonical }}","priceCurrency":"UAH","price":"{{ p.price }}","availability":"https://schema.org/{{ 'InStock' if p.sclass == 'in' else 'PreOrder' }}","seller":{"@type":"Organization","name":"SOLOHA"}}}</script>
+{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:clamp(20px,2.4vw,32px)">
+  {{ crumbs_nav(crumbs, u) }}
+</div>
+
+<div class="container product" data-product-page data-id="{{ p.slug }}" data-name="{{ p.name }}" data-price="{{ p.price }}" data-img="{{ u(p.img) }}" data-url="{{ u(p.url) }}">
+  {# ---------- gallery ---------- #}
+  <div class="gallery" data-gallery>
+    <div class="gallery__main">
+      <div class="gallery__tags">
+        {% if p.discount %}<span class="tag tag--sale">−{{ p.discount }}%</span>{% endif %}
+        {% if p.showroom %}<span class="tag tag--show">Є в шоурумі</span>{% endif %}
+      </div>
+      <img src="{{ u(p.gallery[0]) }}" alt="{{ p.name }}" width="500" height="500" data-gallery-main fetchpriority="high">
+      {% if p.gallery|length > 1 %}
+      <button class="gallery__nav gallery__nav--prev" type="button" data-gallery-prev aria-label="Попереднє фото">{{ icon('arrow-l') }}</button>
+      <button class="gallery__nav gallery__nav--next" type="button" data-gallery-next aria-label="Наступне фото">{{ icon('arrow') }}</button>
+      {% endif %}
+      {% if p.videos %}<button class="btn btn--sm btn--light gallery__video" type="button" data-video="{{ p.videos[0] }}">{{ icon('play', 'i--sm i--fill') }}Відеоогляд</button>{% endif %}
+    </div>
+    {% if p.gallery|length > 1 %}
+    <div class="gallery__thumbs" role="tablist" aria-label="Фото товару">
+      {% for g in p.gallery %}<button class="gallery__thumb" type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" data-src="{{ u(g) }}" aria-label="Фото {{ loop.index }}"><img src="{{ u(g) }}" alt="" width="84" height="84" loading="lazy"></button>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  {# ---------- info ---------- #}
+  <div class="pinfo">
+    <div class="pinfo__brand">
+      {% if p.brand %}<span>Виробник: <b>{{ p.brand }}</b></span>{% endif %}
+      {% if p.code %}<span>Код: {{ p.code }}</span>{% endif %}
+    </div>
+    <h1>{{ p.name }}</h1>
+    {% set dims = p.attrs|selectattr(0, 'equalto', 'Габарити (ШхДхВ)')|list %}
+    {% if dims or p.stock %}
+    <div class="cluster" style="--gap:14px">
+      {% if p.stock %}<span class="stock stock--{{ p.sclass or 'none' }}">{{ p.stock }}</span>{% endif %}
+      {% if dims %}<span class="pinfo__dims"><span>{{ icon('ruler', 'i--sm') }} Габарити (Ш×Д×В): {{ dims[0][1] }}</span></span>{% endif %}
+    </div>
+    {% endif %}
+
+    <div class="buybox">
+      <div class="buybox__price">
+        <span class="price__now{{ ' price__now--sale' if p.old }}" data-price-now>{{ p.price|money }}</span>
+        {% if p.old %}<span class="price__old" data-price-old data-base-old="{{ p.old }}">{{ p.old|money }}</span><span class="buybox__save">Економія {{ (p.old - p.price)|money }}</span>{% endif %}
+        {% if p.is_fabric %}<span class="price__unit">ціна за 1 м</span>{% endif %}
+      </div>
+      {% if p.qty %}
+      <div class="buybox__parts">{{ icon('percent') }}<span>Знижки від метражу: {% for q, pr in p.qty %}від {{ q }} м — <b>{{ pr|money }}</b>{{ ', ' if not loop.last }}{% endfor %}</span></div>
+      {% endif %}
+      {% if p.parts %}
+      <div class="buybox__parts">{{ icon('split') }}<span>Або <b data-parts>5 × {{ p.parts|money }}</b> — оплата частинами без переплат (Приват, Моно, ПУМБ, А-Банк)</span></div>
+      {% endif %}
+
+      {% if p.options %}
+      <div class="opts" data-options>
+        {% for o in p.options %}
+        {% set oid = 'o' ~ loop.index %}
+        <div class="opt">
+          {% if o.radio %}
+          <p class="opt__label" id="{{ oid }}-l">{{ o.label }}</p>
+          <div class="opt-cards" role="radiogroup" aria-labelledby="{{ oid }}-l">
+            {% for v in o['values'] %}
+            <label class="opt-card"><input type="radio" name="{{ oid }}" value="{{ loop.index0 }}" data-delta="{{ v.delta }}" data-label="{{ o.label }}" data-name="{{ v.name }}" {{ 'checked' if loop.first }}>{% if v.img %}<img src="{{ u(v.img) }}" alt="" width="40" height="40" loading="lazy">{% endif %}<span>{{ v.name }}{% if v.delta %}<em>{{ '+' if v.delta > 0 }}{{ v.delta|money }}</em>{% endif %}</span></label>
+            {% endfor %}
+          </div>
+          {% else %}
+          <label class="opt__label" for="{{ oid }}">{{ o.label }}</label>
+          <select class="select" id="{{ oid }}" data-label="{{ o.label }}">
+            {% for v in o['values'] %}<option value="{{ loop.index0 }}" data-delta="{{ v.delta }}" data-name="{{ v.name }}">{{ v.name }}{% if v.delta %} ({{ '+' if v.delta > 0 }}{{ v.delta|money }}){% endif %}</option>{% endfor %}
+          </select>
+          {% endif %}
+        </div>
+        {% endfor %}
+        <p class="form-note">{{ icon('info', 'i--sm') }} Остаточну вартість, тканину та колір менеджер погодить з вами перед оформленням.</p>
+      </div>
+      {% endif %}
+
+      <div class="buybox__ctas">
+        <button class="btn btn--lg" type="button" data-order-now>Замовити</button>
+        <button class="btn btn--lg btn--ghost" type="button" data-add-cart>{{ icon('bag', 'i--sm') }}У кошик</button>
+      </div>
+      <div class="buybox__msg">
+        <span>Є питання?</span>
+        <div class="msg-links">
+          <a class="msg-link msg-link--viber" href="{{ SITE.viber }}" aria-label="Запитати у Viber" data-track="viber">{{ icon('viber') }}</a>
+          <a class="msg-link msg-link--tg" href="{{ SITE.telegram }}" target="_blank" rel="noopener" aria-label="Запитати в Telegram" data-track="telegram">{{ icon('telegram') }}</a>
+          <a class="msg-link msg-link--tel" href="{{ SITE.phones[0].href }}" aria-label="Подзвонити" data-track="phone">{{ icon('phone') }}</a>
+        </div>
+        <button class="link" type="button" data-modal="callback">Передзвоніть мені</button>
+      </div>
+    </div>
+
+    <div class="perks">
+      {% if p.is_fabric %}
+      <div class="perk">{{ icon('truck') }}<div><b>Нова Пошта</b>Відправка зі складу за 3–5 днів</div></div>
+      <div class="perk">{{ icon('percent') }}<div><b>−3% від 15 м, −8% від рулону</b>Знижка на меблеві тканини</div></div>
+      {% else %}
+      <div class="perk">{{ icon('truck') }}<div><b>Доставка по Києву — 1200 грн</b>По Україні — перевізниками</div></div>
+      <div class="perk">{{ icon('shield') }}<div><b>Гарантія від 18 місяців</b>Товар фабричного виробництва</div></div>
+      {% endif %}
+      <div class="perk">{{ icon('store') }}<div><b>{{ 'Можна побачити в шоурумі' if p.showroom else 'Шоурум у Києві' }}</b>{{ SITE.address }}</div></div>
+      <div class="perk">{{ icon('return') }}<div><b>Обмін і повернення</b>14 днів за умовами закону</div></div>
+    </div>
+  </div>
+</div>
+
+{# ---------- details ---------- #}
+<section class="container ptabs" data-tabs aria-label="Інформація про товар">
+  <div class="ptabs__list tabs" role="tablist">
+    <button class="tab" role="tab" type="button" id="pt-d" aria-controls="pp-d" aria-selected="true">Опис і характеристики</button>
+    {% if p.videos %}<button class="tab" role="tab" type="button" id="pt-v" aria-controls="pp-v" aria-selected="false" tabindex="-1">Відео ({{ p.videos|length }})</button>{% endif %}
+    <button class="tab" role="tab" type="button" id="pt-p" aria-controls="pp-p" aria-selected="false" tabindex="-1">Оплата і доставка</button>
+  </div>
+  <div class="ptabs__panel" id="pp-d" role="tabpanel" aria-labelledby="pt-d">
+    {% if p.attrs %}
+    <dl class="specs">
+      {% for n, v in p.attrs %}<div><dt>{{ n }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+      {% if p.brand %}<div><dt>Виробник</dt><dd>{{ p.brand }}</dd></div>{% endif %}
+    </dl>
+    {% endif %}
+    {% if p.benefits %}
+    <ul class="list-check" style="margin-top:28px">{% for b in p.benefits %}<li>{{ b }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if p.description %}
+    <div class="prose" style="margin-top:28px">
+      {% for kind, t in p.description %}
+        {% if kind == 'h' %}<h3>{{ t }}</h3>{% elif kind == 'kv' and ':' in t %}{% set kv = t.split(':', 1) %}<p><strong>{{ kv[0] }}:</strong>{{ kv[1] }}</p>{% elif kind == 'ul' %}<ul>{% for li in t %}<li>{{ li }}</li>{% endfor %}</ul>{% else %}<p>{{ t }}</p>{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% if p.videos %}
+  <div class="ptabs__panel" id="pp-v" role="tabpanel" aria-labelledby="pt-v" hidden>
+    <div class="videos">
+      {% for v in p.videos %}
+      <div class="video"><button type="button" data-video-inline="{{ v }}" aria-label="Відтворити відео {{ loop.index }}" style="position:absolute;inset:0;width:100%"><img src="https://i.ytimg.com/vi/{{ v }}/hqdefault.jpg" alt="Відеоогляд: {{ p.name }}" loading="lazy" width="480" height="360"><span class="video__play"><span>{{ icon('play', 'i--fill') }}</span></span></button></div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  <div class="ptabs__panel" id="pp-p" role="tabpanel" aria-labelledby="pt-p" hidden>
+    <div class="two-col">
+      <div class="card">
+        <h2>Доставка</h2>
+        <ul class="list-check">
+          {% if p.is_fabric %}
+          <li>Меблеві тканини та шкіра доставляються Новою Поштою за рахунок одержувача</li>
+          <li>Відправка зі складу — 3–5 днів</li>
+          {% else %}
+          <li>По Києву — 1200 грн (наша служба доставки)</li>
+          <li>По Київській області — 1200 грн + 50 грн за 1 км</li>
+          <li>По Україні — Нова Пошта, Delivery або догруз, вартість прораховує логіст</li>
+          <li>Безкаркасні меблі та вакуумовані матраци — безкоштовно до відділення НП</li>
+          {% endif %}
+        </ul>
+        <a class="text-btn" href="{{ u('uk/dostavka/') }}" style="margin-top:20px">Тарифи на занос і збирання {{ icon('arrow', 'i--sm') }}</a>
+      </div>
+      <div class="card">
+        <h2>Оплата</h2>
+        <ul class="list-check">
+          {% if p.is_fabric %}
+          <li>100% передоплата — тканину відрізають від рулону під ваше замовлення</li>
+          {% else %}
+          <li>Товар у наявності — 1000 грн авансу, решта при отриманні</li>
+          <li>Виготовлення під замовлення — 50% передоплати за договором</li>
+          <li>Оплата частинами — 5 платежів без переплат</li>
+          {% endif %}
+          <li>Готівка, картка, безготівковий переказ, онлайн-оплата</li>
+        </ul>
+        <a class="text-btn" href="{{ u('uk/oplata-i-kredit/') }}" style="margin-top:20px">Умови оплати та знижки {{ icon('arrow', 'i--sm') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="section" aria-labelledby="rel-title" style="padding-top:clamp(48px,6vw,88px)">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="h2" id="rel-title">Схожі моделі</h2>
+      <div class="rail-nav"><button type="button" data-rail-prev aria-label="Попередні">{{ icon('arrow-l') }}</button><button type="button" data-rail-next aria-label="Наступні">{{ icon('arrow') }}</button></div>
+    </div>
+    <div class="rail" data-rail>{% for q in related %}{{ pcard(q, u) }}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<div class="sticky-buy" data-sticky-buy aria-hidden="true">
+  <div class="container sticky-buy__inner">
+    <div class="sticky-buy__img"><img src="{{ u(p.img) }}" alt="" width="52" height="52" loading="lazy"></div>
+    <p class="sticky-buy__name">{{ p.name }}</p>
+    <span class="price__now" data-price-now>{{ p.price|money }}</span>
+    <button class="btn" type="button" data-order-now tabindex="-1">Замовити</button>
+  </div>
+</div>
+{% endblock %}

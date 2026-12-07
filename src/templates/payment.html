@@ -1,0 +1,90 @@
+{% extends "info_base.html" %}
+{% block heading %}Оплата, розстрочка та знижки{% endblock %}
+{% block intro %}Кілька зручних способів розрахунку, оплата частинами на 5 платежів без переплат і програма лояльності для постійних клієнтів.{% endblock %}
+{% block body %}
+<div>
+  <h2 class="h3" style="margin-bottom:18px">Варіанти розрахунку</h2>
+  <div class="kpis">
+    <div class="kpi">{{ icon('store', 'i--lg') }}<span class="kpi__val">1000 <small>грн</small></span><span class="kpi__label"><b style="color:var(--graphite)">Оплата при отриманні.</b> Якщо товар є на складі — аванс 1000 грн для бронювання, решта — при отриманні.</span></div>
+    <div class="kpi">{{ icon('doc', 'i--lg') }}<span class="kpi__val">50<small>%</small></span><span class="kpi__label"><b style="color:var(--graphite)">Виготовлення за договором.</b> 50% передоплати при укладанні договору, 50% — після отримання товару.</span></div>
+    <div class="kpi">{{ icon('fabric', 'i--lg') }}<span class="kpi__val">100<small>%</small></span><span class="kpi__label"><b style="color:var(--graphite)">Тканини та шкіра.</b> Повна передоплата: тканину відрізають від рулону після замовлення.</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Способи оплати</h2>
+  <ul class="list-check">
+    <li>Готівковий розрахунок</li>
+    <li>Оплата карткою</li>
+    <li>Безготівковий переказ згідно з рахунком-фактурою</li>
+    <li>Оплата карткою онлайн — <a class="link" href="{{ u('uk/oplata-onlajn/') }}">реквізити для оплати</a></li>
+  </ul>
+</div>
+
+<div id="parts">
+  <h2 class="h3" style="margin-bottom:8px">Оплата частинами — 5 платежів без переплат</h2>
+  <p class="muted" style="margin-bottom:18px">Оформити можна як у шоурумі, так і дистанційно. Пропозиція не поширюється на меблеві тканини та шкіру. При покупці частинами знижки на меблі не надаються.</p>
+  <div class="two-col">
+    <div class="bank-card">
+      <div class="bank-card__top"><h3>Монобанк</h3><span class="bank-card__pill">5 платежів · 4 міс.</span></div>
+      <p>«Покупка частинами» — безкоштовне розтермінування, яке дозволяє розбити покупку на зручну кількість платежів.</p>
+    </div>
+    <div class="bank-card">
+      <div class="bank-card__top"><h3>ПриватБанк</h3><span class="bank-card__pill">5 платежів · 4 міс.</span></div>
+      <p>«Оплата частинами» — сервіс, що дозволяє сплачувати не повну вартість, а лише частину. Доступно для карт:</p>
+      <ul><li>«Універсальна» та «Універсальна Gold»;</li><li>елітні картки для VIP-клієнтів (Infinite, Platinum, World Signia / Elite).</li></ul>
+      <p>Перевірити доступність: SMS з текстом <b>chast</b> на номер <b>10060</b>. Дострокове погашення можливе, комісія за період, що залишився, не повертається.</p>
+    </div>
+    <div class="bank-card">
+      <div class="bank-card__top"><h3>ПУМБ</h3><span class="bank-card__pill">5 платежів · 5 міс.</span></div>
+      <p>«Покупка частинами» — безкоштовне розтермінування на 5 платежів без переплат.</p>
+    </div>
+    <div class="bank-card">
+      <div class="bank-card__top"><h3>А-Банк</h3><span class="bank-card__pill">5 платежів · 4 міс.</span></div>
+      <p>«Покупка частинами» — безкоштовне розтермінування на 5 платежів без переплат.</p>
+    </div>
+  </div>
+</div>
+
+<div id="loyalty">
+  <h2 class="h3" style="margin-bottom:8px">Програма лояльності</h2>
+  <p class="muted" style="margin-bottom:18px">Знижки не поширюються на акційний товар і між собою не сумуються.</p>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Знижка</th><th class="num">Розмір</th><th>Умова</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="3">Усі товари, крім меблевих тканин</td></tr>
+        <tr><td>Комплект «Ліжко + матрац»</td><td class="num"><b>5%</b></td><td>На комплект від 8000 грн</td></tr>
+        <tr><td>Для пенсіонерів</td><td class="num"><b>2%</b></td><td rowspan="3">При сумі замовлення від 4000 грн і наявності підтверджувальних документів</td></tr>
+        <tr><td>Для людей з інвалідністю</td><td class="num"><b>2%</b></td></tr>
+        <tr><td>Для учасників АТО</td><td class="num"><b>2%</b></td></tr>
+        <tr><td>Повторне замовлення</td><td class="num"><b>2%</b></td><td>—</td></tr>
+        <tr><td>При 100% передоплаті</td><td class="num"><b>2%</b></td><td>—</td></tr>
+        <tr class="group"><td colspan="3">Меблеві тканини</td></tr>
+        <tr><td>Замовлення від 15 м до рулону</td><td class="num"><b>3%</b></td><td>—</td></tr>
+        <tr><td>Замовлення від рулону</td><td class="num"><b>8%</b></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted" style="margin-top:12px">*Знижки не поширюються на корпусні меблі, меблі виробника BRN та замовлення загальною сумою до 4000 грн.</p>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <h2>Як зробити замовлення</h2>
+    <ol class="list-num">
+      <li>Додайте товар у кошик кнопкою «У кошик» або скористайтеся «Замовити» — без реєстрації.</li>
+      <li>Залиште ім'я та телефон, за бажання — місто й побажання щодо доставки.</li>
+      <li>Менеджер у найкоротший термін зв'яжеться з вами: уточнить характеристики, наявність, потрібні послуги, зручний час і форму оплати.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Строки виконання</h2>
+    <ul class="list-check">
+      <li><b>3–5 днів</b> — за наявності товару на складі</li>
+      <li><b>від 1 тижня</b> — для меблів у нестандартному кольорі</li>
+      <li><b>3–5 днів</b> — меблева тканина, штучна та натуральна шкіра (відправка зі складу Новою Поштою)</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "info_base.html" %}
+{% block eyebrow %}Шоурум у Києві{% endblock %}
+{% block heading %}Контакти{% endblock %}
+{% block intro %}Приходьте подивитися й випробувати меблі наживо — або напишіть нам у месенджер, надішлемо фото та відео моделей.{% endblock %}
+{% block body %}
+<div class="contact-grid">
+  {% for ph in SITE.phones %}<a class="ccard" href="{{ ph.href }}" data-track="phone"><span class="ccard__ic">{{ icon('phone') }}</span><div><b>{{ ph.label }}</b><span>Телефон</span></div></a>{% endfor %}
+  <a class="ccard" href="{{ SITE.viber }}" data-track="viber"><span class="ccard__ic" style="background:#EFEDFE;color:#7360F2">{{ icon('viber') }}</span><div><b>Viber</b><span>{{ SITE.viber_label }}</span></div></a>
+  <a class="ccard" href="{{ SITE.telegram }}" target="_blank" rel="noopener" data-track="telegram"><span class="ccard__ic" style="background:#E8F2FB;color:#2481CC">{{ icon('telegram') }}</span><div><b>Telegram</b><span>{{ SITE.telegram_label }}</span></div></a>
+  <a class="ccard" href="mailto:{{ SITE.email }}"><span class="ccard__ic">{{ icon('doc') }}</span><div><b style="word-break:break-all">{{ SITE.email }}</b><span>E-mail</span></div></a>
+  <div class="ccard"><span class="ccard__ic">{{ icon('clock') }}</span><div><b>Графік роботи</b><span>{% for h in SITE.hours %}{{ h[0] }}: {{ h[1] }}{{ '<br>'|safe if not loop.last }}{% endfor %}</span></div></div>
+</div>
+
+<div class="card">
+  <div class="page-head__row" style="align-items:flex-start">
+    <div>
+      <h2>{{ SITE.address }}</h2>
+      <p class="muted">Шоурум SOLOHA · {{ SITE.address_note }}</p>
+    </div>
+    <div class="cluster"><button class="btn" type="button" data-modal="visit">{{ icon('calendar', 'i--sm') }}Запланувати візит</button><a class="btn btn--ghost" href="{{ SITE.map_link }}" target="_blank" rel="noopener">Прокласти маршрут</a></div>
+  </div>
+  <div class="map" style="margin-top:22px" data-map="{{ SITE.map_embed }}">
+    <div class="map__ph"><div><p class="h4">Карта Google</p><p class="muted small" style="margin:6px 0 14px">Завантажимо карту за вашим запитом, щоб сторінка відкривалася швидше.</p><button class="btn btn--dark btn--sm" type="button" data-map-load>Показати карту</button></div></div>
+  </div>
+</div>
+
+<div>
+  <h2 class="h3" style="margin-bottom:16px">Як дістатися громадським транспортом</h2>
+  <ul class="transport" role="list">
+    <li><span class="metro metro--red">м. Лівобережна</span><span>Маршрути 95 і 249 до зупинки «пр-т Павла Тичини»</span></li>
+    <li><span class="metro metro--green">м. Осокорки, Позняки, Харківська</span><span>Маршрут 535 до зупинки «Дніпровська набережна»</span></li>
+    <li><span class="metro">м. Либідська, Звіринецька</span><span>Маршрути 43, 50, 590 до зупинки «м/н Русанівка»</span></li>
+  </ul>
+</div>
+
+<div>
+  <h2 class="h3" style="margin-bottom:16px">Наш шоурум</h2>
+  <div class="showroom__gallery">
+    {% for img in M.showroom %}{% if loop.index <= 6 %}
+    <figure><button type="button" data-lightbox="{{ u(img.srcset[-1][0]) }}" aria-label="Відкрити фото шоуруму {{ loop.index }}"><img src="{{ u(img.srcset[0][0] if not loop.first else img.srcset[1][0]) }}" alt="Шоурум SOLOHA — фото {{ loop.index }}" loading="lazy" width="{{ img.w }}" height="{{ img.h }}"></button></figure>
+    {% endif %}{% endfor %}
+  </div>
+  <div class="video" style="margin-top:16px;max-width:720px"><button type="button" data-video-inline="{{ SITE.showroom_video }}" aria-label="Відтворити відео про шоурум" style="position:absolute;inset:0;width:100%"><img src="https://i.ytimg.com/vi/{{ SITE.showroom_video }}/hqdefault.jpg" alt="Відеоекскурсія шоурумом SOLOHA" loading="lazy" width="480" height="360"><span class="video__play"><span>{{ icon('play', 'i--fill') }}</span></span></button></div>
+</div>
+{% endblock %}
+{% block help %}
+{{ lead_inline('ic', 'Контакти: запит', 'Напишіть нам — відповімо в робочі години', "Залиште номер і коротко опишіть, що шукаєте: підберемо моделі, надішлемо фото й відео або домовимося про візит до шоуруму.", btn='Надіслати запит', comment="Наприклад: хочу подивитися ліжка 160×200 у суботу") }}
+{% endblock %}
