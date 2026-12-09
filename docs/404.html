@@ -191,16 +191,89 @@
   <div class="mega-backdrop" data-mega-backdrop></div>
 </header>
 <main id="main">
-<section class="section">
-  <div class="container container--narrow" style="text-align:center">
-    <p class="display" style="color:var(--terra-600)">404</p>
-    <h1 class="h2" style="margin-top:16px">Такої сторінки немає</h1>
-    <p class="lead" style="margin:16px auto 0;max-width:560px">Можливо, товар уже знято з продажу або адреса змінилася. Перейдіть до каталогу або скористайтеся пошуком.</p>
-    <div class="cluster" style="justify-content:center;margin-top:32px">
-      <a class="btn btn--lg" href="./">На головну</a>
-      <button class="btn btn--lg btn--ghost" type="button" data-open-search><svg class="i i--sm" aria-hidden="true"><use href="#i-search"/></svg>Пошук по каталогу</button>
+<style>
+.sl404{position:relative;overflow:hidden;padding-block:clamp(40px,5vw,88px) clamp(56px,7vw,112px)}
+.sl404__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sl404__text{display:grid;justify-items:start;gap:20px}
+.sl404 .lead{max-width:46ch}
+.sl404__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.sl404__label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.sl404__chips{display:flex;flex-wrap:wrap;gap:8px}
+.sl404__chips .chip:hover{border-color:var(--graphite)}
+.sl404__call{display:flex;align-items:center;gap:14px;margin-top:8px;padding:14px 18px 14px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--white);box-shadow:var(--shadow-sm)}
+.sl404__call-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--terra-50);color:var(--terra-600)}
+.sl404__call small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.sl404__call a{font-weight:700;font-size:17px;color:var(--graphite)}
+.sl404__call a:hover{color:var(--terra-700)}
+.sl404__art{position:relative;width:100%;max-width:620px;justify-self:center}
+.sl404__art svg{display:block;width:100%;height:auto;overflow:visible}
+.sl404__needle{animation:sl404Stitch 2.4s ease-in-out infinite}
+.sl404__tag{transform-box:fill-box;transform-origin:0 50%;animation:sl404Swing 3.8s ease-in-out infinite}
+.sl404__thread{animation:sl404Wave 2.4s ease-in-out infinite}
+.sl404__moon{animation:sl404Float 6s ease-in-out infinite}
+.sl404__tw{animation:sl404Tw 2.8s ease-in-out infinite}
+.sl404__tw:nth-of-type(2){animation-delay:1s}.sl404__tw:nth-of-type(3){animation-delay:1.9s}
+@keyframes sl404Stitch{0%,100%{transform:translate(0,0)}50%{transform:translate(-9px,9px)}}
+@keyframes sl404Swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes sl404Wave{0%,100%{transform:translate(0,0)}50%{transform:translate(-2px,2px)}}
+@keyframes sl404Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sl404Tw{0%,100%{opacity:1}50%{opacity:.2}}
+@media (max-width:960px){.sl404__grid{grid-template-columns:1fr}.sl404__art{order:-1;max-width:520px}}
+@media (max-width:560px){.sl404__cta .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.sl404 *{animation:none!important}}
+</style>
+<section class="sl404" aria-labelledby="sl404-t">
+  <div class="container sl404__grid">
+    <div class="sl404__text">
+      <p class="eyebrow">Помилка 404</p>
+      <h1 class="h1" id="sl404-t">Ця сторінка&nbsp;— <em>не&nbsp;в&nbsp;наявності</em></h1>
+      <p class="lead">Можливо, товар уже зняли з продажу або адреса змінилася. Зате ліжка, матраци й тканини від 70+ фабрик — на місці: знайдіть потрібне через пошук або каталог.</p>
+      <div class="sl404__cta">
+        <a class="btn btn--lg" href="./">На головну <svg class="i i--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <button class="btn btn--lg btn--ghost" type="button" data-open-search><svg class="i i--sm" aria-hidden="true"><use href="#i-search"/></svg>Пошук по каталогу</button>
+      </div>
+      <p class="sl404__label">Розділи каталогу</p>
+      <nav class="sl404__chips" aria-label="Розділи каталогу"><a class="chip" href="./uk/tkani/">Тканини</a><a class="chip" href="./uk/krovati/">Ліжка</a><a class="chip" href="./uk/matrasy/">Матраци</a><a class="chip" href="./uk/myagkaya-mebel/">М&#39;які меблі</a><a class="chip" href="./uk/stoly-i-stulya/">Столи та стільці</a><a class="chip" href="./uk/aksessuary/">Аксесуари</a><a class="chip" href="./uk/rasprodazha/">Розпродаж</a><a class="chip" href="./uk/kontakty/">Шоурум і контакти</a></nav>
+      <div class="sl404__call"><span class="sl404__call-ic"><svg class="i " aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Підкажемо, що є в наявності</small><a href="tel:+380995610132">(099) 561-01-32</a><small>Пн–Пт 10–18 · Сб 10–19</small></span></div>
     </div>
-    <div class="cluster" style="justify-content:center;margin-top:40px"><a class="chip" href="./uk/tkani/">Тканини</a><a class="chip" href="./uk/krovati/">Ліжка</a><a class="chip" href="./uk/matrasy/">Матраци</a><a class="chip" href="./uk/myagkaya-mebel/">М&#39;які меблі</a><a class="chip" href="./uk/stoly-i-stulya/">Столи та стільці</a><a class="chip" href="./uk/aksessuary/">Аксесуари</a></div>
+    <div class="sl404__art" aria-hidden="true">
+      <svg viewBox="0 0 600 440" focusable="false">
+        <defs>
+          <radialGradient id="sl404Bg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FDF1EC"/><stop offset="1" stop-color="#FDF1EC" stop-opacity="0"/></radialGradient>
+                    <pattern id="sl404Weave" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H6M3 0V6" stroke="#D9D0C8" stroke-opacity=".6" stroke-width=".8"/></pattern>
+        </defs>
+        <ellipse cx="300" cy="200" rx="300" ry="200" fill="url(#sl404Bg)"/>
+        <!-- night: crescent + stars (sleep) -->
+        <g class="sl404__moon"><path d="M520 46a30 30 0 1 0 26 44a24 24 0 1 1-26-44Z" fill="#F9DED3"/></g>
+        <g fill="#E6724D"><path class="sl404__tw" d="M460 40l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6Z"/><path class="sl404__tw" d="M86 70l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2Z"/><path class="sl404__tw" d="M560 150l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2Z"/></g>
+        <ellipse cx="300" cy="402" rx="250" ry="12" fill="#282B2B" opacity=".07"/>
+        <!-- 4 · embroidery hoop · 4 -->
+        <g font-family="Cormorant,'Cormorant Garamond',Georgia,serif" font-weight="500" font-size="270" fill="#282B2B" text-anchor="middle"><text x="118" y="318">4</text><text x="482" y="318">4</text></g>
+        <!-- the zero: an embroidery hoop with a half-stitched ornament -->
+        <g transform="translate(0 10)">
+        <ellipse cx="300" cy="206" rx="70" ry="92" fill="#FAF7F4"/>
+        <ellipse cx="300" cy="206" rx="70" ry="92" fill="url(#sl404Weave)"/>
+        <g fill="none" stroke="#C4532F" stroke-width="3" stroke-linecap="round">
+          <path d="M294 150l12 12M306 150l-12 12M282 168l12 12M294 168l-12 12M306 168l12 12M318 168l-12 12M270 186l12 12M282 186l-12 12M318 186l12 12M330 186l-12 12M294 186l12 12M306 186l-12 12"/>
+          <path d="M282 204l12 12M294 204l-12 12M306 204l12 12M318 204l-12 12M294 222l12 12M306 222l-12 12" stroke="#282B2B"/>
+        </g>
+        <g fill="none" stroke="#C4532F" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 4"><path d="M282 240l12 12M294 240l-12 12M306 240l12 12M318 240l-12 12M294 258l12 12M306 258l-12 12"/></g>
+        <ellipse cx="300" cy="206" rx="70" ry="92" fill="none" stroke="#C79466" stroke-width="14"/>
+        <ellipse cx="300" cy="206" rx="77" ry="99" fill="none" stroke="#DDB385" stroke-width="5"/>
+        <ellipse cx="300" cy="206" rx="63" ry="85" fill="none" stroke="#A8794E" stroke-opacity=".5" stroke-width="1.5"/>
+        <path d="M252 140c10-16 24-26 40-30" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+        <rect x="290" y="96" width="20" height="22" rx="4" fill="#A8794E"/><rect x="284" y="90" width="32" height="9" rx="4.5" fill="#494545"/>
+        <!-- needle + thread to the spool -->
+        <g class="sl404__needle"><path d="M318 252 L354 214" stroke="#9AA0A3" stroke-width="3" stroke-linecap="round"/><ellipse cx="351" cy="217" rx="3.4" ry="1.6" transform="rotate(-45 351 217)" fill="#FAF7F4"/></g>
+        <path class="sl404__thread" d="M351 217 C380 200 396 240 384 286 C374 326 400 352 410 366" fill="none" stroke="#C4532F" stroke-width="2" stroke-linecap="round"/>
+        <g transform="translate(410 366)"><rect x="-18" y="0" width="36" height="8" rx="2" fill="#C79466"/><rect x="-14" y="8" width="28" height="22" fill="#E6724D"/><path d="M-14 12h28M-14 17h28M-14 22h28M-14 27h28" stroke="#C4532F" stroke-width="1.2"/><rect x="-18" y="30" width="36" height="8" rx="2" fill="#C79466"/></g>
+        </g>
+        <!-- tag -->
+        <g class="sl404__tag"><path d="M300 100 C310 64 330 58 352 62" fill="none" stroke="#494545" stroke-width="1.4"/><g transform="translate(350 38) rotate(-3)"><rect width="142" height="56" rx="6" fill="#fff" stroke="#D9D0C8"/><circle cx="14" cy="28" r="4" fill="#FAF7F4" stroke="#D9D0C8"/><text x="28" y="24" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" letter-spacing=".12em" fill="#A8431F">АРТ. 404</text><text x="28" y="42" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#494545">немає в наявності</text></g></g>
+        <!-- tailor's tape -->
+        <g transform="translate(36 392) rotate(-6)"><rect width="150" height="14" rx="2" fill="#F3EDE7" stroke="#D9D0C8"/><g stroke="#716A66" stroke-width="1"><path d="M10 0v6M20 0v4M30 0v4M40 0v6M50 0v4M60 0v4M70 0v6M80 0v4M90 0v4M100 0v6M110 0v4M120 0v4M130 0v6M140 0v4"/></g></g>
+      </svg>
+    </div>
   </div>
 </section>
 </main>
